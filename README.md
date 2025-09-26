@@ -8,7 +8,7 @@
 
 ## Evidence
 a. The Backend Container can successfully connect to
-the Database Container
+the Database Container.
 <image src="./image/sectionA-ssh.png">
 
 </br>
