@@ -59,3 +59,33 @@
     apt_repository:
       repo: deb https://download.docker.com/linux/ubuntu jammy stable
       state: present
+
+  # Install Docker CE
+  - name: Update apt and install docker-ce
+    apt:
+      name: docker-ce
+      state: latest
+      update_cache: true
+
+  # Ensure Docker service is running and enabled
+  - name: Ensure Docker is running
+    service:
+      name: docker
+      state: started
+      enabled: true
+
+# Deploy PostgreSQL database container first
+  - name: Run Database container
+    docker_container:
+      name: posts_db
+      image: rmitdominichynes/sdo-2025:db
+      state: started # ensure container is running
+      restart_policy: always # container restarts automatically if it stops
+      published_ports:
+        - "5432:5432" # expose PostgreSQL port
+      env:
+        POSTGRES_PASSWORD: secret-foo-password
+        POSTGRES_USER: foo-user
+        POSTGRES_DB: posts
+      container_default_behavior: compatibility
+
