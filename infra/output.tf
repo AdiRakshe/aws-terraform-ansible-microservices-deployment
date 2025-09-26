@@ -9,6 +9,6 @@ output "backend_public_ip" {
 }
 
 output "backend_url" {
-  value = "http://${aws_instance.backend_server.public_dns}:8080"
-  description = "URL to access the backend service"
+  value = "http://${aws_instance.backend_server.public_dns}"
+  description = "URL to access the backend service on port 80"
 }

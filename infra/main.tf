@@ -52,13 +52,13 @@ resource "aws_security_group" "backend_security_group" {
     cidr_blocks = ["0.0.0.0/0"] # allow SSH from any IP - adjust for production use
   }
 
-# HTTP inbound for backend service
+# HTTP inbound for backend service on port 80
   ingress {
-    from_port   = 8080
-    to_port     = 8080
+    from_port   = 80
+    to_port     = 80
     protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"] # allow HTTP from public internet
-    description = "HTTP access to backend service"
+    description = "HTTP access to backend service on standard port"
   }
 
   # PostgreSQL inbound (internal communication between containers)

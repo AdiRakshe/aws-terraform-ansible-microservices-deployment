@@ -97,7 +97,7 @@
       state: started # ensure container is running
       restart_policy: always # container restarts automatically if it stops
       published_ports:
-        - "8080:8080" # expose backend HTTP port for public access
+        - "80:8080" # map container port 8080 to host port 80 for public HTTP access
       env:
         PORT: "8080"
         DB_HOST: "host.docker.internal" # connect to database on same instance
