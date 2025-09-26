@@ -1,0 +1,16 @@
+# Ansible playbook to deploy Backend and Database containers on a single EC2 instance
+- name: Configure backend and database server
+  hosts: backend_servers
+  remote_user: ubuntu
+  become: yes # sudo privileges
+  vars:
+    ansible_ssh_extra_args: "-o StrictHostKeyChecking=accept-new -o ConnectTimeout=30" # automatically accept new ssh connections
+    ansible_python_interpreter: /usr/bin/python3 # use python3
+
+  tasks:
+  # Update package cache
+  - name: Update apt cache
+    apt:
+      update_cache: yes
+      cache_valid_time: 3600
+
