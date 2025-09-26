@@ -42,3 +42,20 @@
       state: latest
       update_cache: true
 
+  # Install Docker SDK for Python to manage containers
+  - name: Install Docker python module
+    pip:
+      name: docker
+      state: latest
+
+  # Add Docker's official GPG key
+  - name: Add Docker GPG apt Key
+    apt_key:
+      url: https://download.docker.com/linux/ubuntu/gpg
+      state: present
+
+  # Add Docker repository to apt sources
+  - name: Add Docker Repository
+    apt_repository:
+      repo: deb https://download.docker.com/linux/ubuntu jammy stable
+      state: present
