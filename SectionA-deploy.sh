@@ -80,3 +80,20 @@ terraform apply --auto-approve
 
 echo -e "\nWaiting for EC2 instance to be ready...Please wait approximately 60 seconds\n"
 
+# Get the public hostname of the deployed EC2 instance
+backend_public_hostname=$(terraform output -raw backend_public_hostname)
+# check if the backend public hostname is empty
+if [ -z "${backend_public_hostname}" ]; then
+echo "Failed to get backend instance public hostname from Terraform output"
+exit 1
+fi
+
+# Get the backend URL for display
+backend_url=$(terraform output -raw backend_url)
+
+cd ..
+
+# Setup paths for Ansible
+path_to_ssh_key="infra/posts_Assignment2_key"
+backend_playbook_path="ansible/backend-playbook.yml"
+ansible_inventory_path="infra/ansible-inventory.yml"
