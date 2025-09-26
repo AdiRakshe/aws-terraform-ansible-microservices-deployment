@@ -89,3 +89,21 @@
         POSTGRES_DB: posts
       container_default_behavior: compatibility
 
+  # Deploy backend application container with correct environment variables
+  - name: Run Backend container
+    docker_container:
+      name: posts_backend
+      image: rmitdominichynes/sdo-2025:backend
+      state: started # ensure container is running
+      restart_policy: always # container restarts automatically if it stops
+      published_ports:
+        - "8080:8080" # expose backend HTTP port for public access
+      env:
+        PORT: "8080"
+        DB_HOST: "host.docker.internal" # connect to database on same instance
+        DB_PORT: "5432"
+        DB_USER: foo-user
+        DB_PASSWORD: secret-foo-password
+      etc_hosts:
+        host.docker.internal: 172.17.0.1 # Docker bridge gateway IP
+      container_default_behavior: compatibility
