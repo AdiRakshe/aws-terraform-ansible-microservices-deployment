@@ -28,3 +28,14 @@ data "aws_ami" "ubuntu" {
   owners = ["099720109477"]
 }
 
+# identify key pair
+resource "aws_key_pair" "admin" {
+  key_name   = "posts_Assignment2_key"
+  public_key = file(var.public_key_path)
+}
+
+# fetch the host's public ip
+data "external" "user_public_ip" {
+  program = ["bash", "-c", "echo '{\"ip\": \"'$(curl -s http://checkip.amazonaws.com)'\"}'"]
+}
+
