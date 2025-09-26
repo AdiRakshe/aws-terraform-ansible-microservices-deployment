@@ -107,8 +107,8 @@ ansible_inventory_path="infra/ansible-inventory.yml"
 echo "Testing SSH connectivity to backend server..."
 echo "Testing connection to ${backend_public_hostname}..."
 ssh -i "${path_to_ssh_key}" -o StrictHostKeyChecking=no -o ConnectTimeout=10 ubuntu@"${backend_public_hostname}" 'echo "Connection successful"' || {
-    echo "Failed to connect to ${backend_public_hostname}. Waiting 60 more seconds..."
-    sleep 60
+    echo "Failed to connect to ${backend_public_hostname}. Waiting 300 more seconds..."
+    sleep 300
     # Retry connection
     ssh -i "${path_to_ssh_key}" -o StrictHostKeyChecking=no -o ConnectTimeout=10 ubuntu@"${backend_public_hostname}" 'echo "Connection successful"' || {
         echo "Warning: SSH connection may not be fully established yet"
