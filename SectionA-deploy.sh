@@ -43,3 +43,40 @@ if [ -z "$AWS_DEFAULT_REGION" ]; then
     AWS_DEFAULT_REGION=$EXISTING_DEFAULT_REGION
 fi
 
+# populate the credentials file
+cat <<EOL > ~/.aws/credentials
+[default]
+aws_access_key_id=$AWS_ACCESS_KEY_ID
+aws_secret_access_key=$AWS_SECRET_ACCESS_KEY
+aws_session_token=$AWS_SESSION_TOKEN
+EOL
+
+# populate the config file
+cat <<EOL > ~/.aws/config
+[default]
+region=$AWS_DEFAULT_REGION
+EOL
+
+cd infra
+
+path_to_ssh_key="posts_Assignment2_key"
+# Only generate SSH key if it doesn't exist
+if [ ! -f "${path_to_ssh_key}" ]; then
+    echo "Generating new SSH key..."
+    ssh-keygen -t ed25519 -f "${path_to_ssh_key}" -N ""
+else
+    echo "Using existing SSH key at ${path_to_ssh_key}"
+fi
+# set secure permissions for SSH private key
+chmod 600 "${path_to_ssh_key}"
+
+# create the EC2 infrastructure with Terraform
+echo "Initialising Terraform..."
+terraform init -reconfigure
+echo "Validating Terraform configuration..."
+terraform validate
+echo "Applying Terraform configuration to create EC2 instance..."
+terraform apply --auto-approve
+
+echo -e "\nWaiting for EC2 instance to be ready...Please wait approximately 60 seconds\n"
+
