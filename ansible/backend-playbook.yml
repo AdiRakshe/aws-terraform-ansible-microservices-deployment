@@ -14,3 +14,31 @@
       update_cache: yes
       cache_valid_time: 3600
 
+  # Install Python 3 for Ansible modules
+  - name: Install python3
+    apt:
+      name: python3
+      state: latest
+      update_cache: true
+
+  # Install pip for Python package management
+  - name: Install pip3
+    apt:
+      name: python3-pip
+      state: latest
+      update_cache: true
+
+  # Install prerequisites for Docker
+  - name: Install required system packages for Docker
+    apt:
+      pkg:
+        - apt-transport-https
+        - ca-certificates
+        - curl
+        - software-properties-common
+        - python3-pip
+        - virtualenv
+        - python3-setuptools
+      state: latest
+      update_cache: true
+
