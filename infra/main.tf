@@ -39,3 +39,16 @@ data "external" "user_public_ip" {
   program = ["bash", "-c", "echo '{\"ip\": \"'$(curl -s http://checkip.amazonaws.com)'\"}'"]
 }
 
+# Security group for the combined backend instance (backend + database)
+resource "aws_security_group" "backend_security_group" {
+  name = "backend_security_group"
+  description = "Security group for combined backend and database instance"
+
+  # SSH inbound
+  ingress {
+    from_port   = 22
+    to_port     = 22
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"] # allow SSH from any IP - adjust for production use
+  }
+
