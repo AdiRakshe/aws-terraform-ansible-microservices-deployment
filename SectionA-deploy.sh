@@ -57,6 +57,11 @@ cat <<EOL > ~/.aws/config
 region=$AWS_DEFAULT_REGION
 EOL
 
+# get the identity of the user who is logged in
+echo "Testing AWS credentials"
+aws sts get-caller-identity
+echo
+
 cd infra
 
 path_to_ssh_key="posts_Assignment2_key"
