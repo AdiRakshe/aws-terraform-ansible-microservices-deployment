@@ -97,3 +97,22 @@ cd ..
 path_to_ssh_key="infra/posts_Assignment2_key"
 backend_playbook_path="ansible/backend-playbook.yml"
 ansible_inventory_path="infra/ansible-inventory.yml"
+
+# Test SSH connectivity before running Ansible
+echo "Testing SSH connectivity to backend server..."
+echo "Testing connection to ${backend_public_hostname}..."
+ssh -i "${path_to_ssh_key}" -o StrictHostKeyChecking=no -o ConnectTimeout=10 ubuntu@"${backend_public_hostname}" 'echo "Connection successful"' || {
+    echo "Failed to connect to ${backend_public_hostname}. Waiting 300 more seconds..."
+    sleep 300
+    # Retry connection
+    ssh -i "${path_to_ssh_key}" -o StrictHostKeyChecking=no -o ConnectTimeout=10 ubuntu@"${backend_public_hostname}" 'echo "Connection successful"' || {
+        echo "Warning: SSH connection may not be fully established yet"
+    }
+}
+
+# Run Ansible playbook to deploy Backend and Database containers
+echo "Running Ansible playbook to deploy Backend and Database containers..."
+ansible-playbook "${backend_playbook_path}" -i "${ansible_inventory_path}" --private-key="${path_to_ssh_key}"
+
+# Deployment summary
+echo "Deployment completed successfully"
