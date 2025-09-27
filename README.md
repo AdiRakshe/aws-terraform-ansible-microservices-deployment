@@ -10,6 +10,14 @@
 a. The Backend Container can successfully connect to
 the Database Container.
 
+**I took a screenshot of an `SSH connection to an EC2 instance`, but the image is very wide horizontally. I specified the height and width to display it on `GitHub`, but it isn't showing up correctly and is just displaying a `'?' mark`. Please check `image/SectionA-SSH.png` for the more details.**
+
+- I have pasted the simplified version below.
+
+<image src="./image/SectionA-SSH-new.png">
+
+</br>
+
 <image src="./image/SectionA-db-log.png">
 
 </br>
@@ -20,6 +28,7 @@ the Database Container.
 
 b. The Backend Container can be reached with HTTP
 requests from the public Internet.
+
 <image src="./image/SectionA-HTTP.png">
 
 </br>
