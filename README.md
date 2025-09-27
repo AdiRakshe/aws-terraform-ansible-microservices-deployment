@@ -25,4 +25,5 @@ requests from the public Internet.
 </br>
 
 - Check the EC2 instance of SectionA from the AWS console.
+
 <image src="./image/SectionA-5.png>
