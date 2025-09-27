@@ -10,7 +10,7 @@
 a. The Backend Container can successfully connect to
 the Database Container.
 
-<image src="./image/SectionA-ssh.png" width="800" height="800" />
+<image src="./image/SectionA-ssh.png" width="1000" height="1000" />
 
 </br>
 
