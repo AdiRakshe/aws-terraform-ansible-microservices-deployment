@@ -9,10 +9,23 @@
 ## Evidence
 a. The Backend Container can successfully connect to
 the Database Container.
-<image src="./image/sectionA-ssh.png">
+<image src="./image/SectionA-ssh.png">
+
+</br>
+
+<image src="./image/SectionA-db-log.png">
+
+</br>
+
+<image src="./image/SectionA-db-log2.png">
 
 </br>
 
 b. The Backend Container can be reached with HTTP
 requests from the public Internet.
 <image src="./image/SectionA-HTTP.png">
+
+</br>
+
+- Check the EC2 instance of SectionA from the AWS console.
+<image src="./image/SectionA-5.png>
