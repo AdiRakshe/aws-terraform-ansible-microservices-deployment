@@ -77,7 +77,7 @@
 # Deploy PostgreSQL database container first
   - name: Run Database container
     docker_container:
-      name: posts_db
+      name: db
       image: rmitdominichynes/sdo-2025:db
       state: started # ensure container is running
       restart_policy: always # container restarts automatically if it stops
@@ -92,7 +92,7 @@
   # Deploy backend application container with correct environment variables
   - name: Run Backend container
     docker_container:
-      name: posts_backend
+      name: backend
       image: rmitdominichynes/sdo-2025:backend
       state: started # ensure container is running
       restart_policy: always # container restarts automatically if it stops
