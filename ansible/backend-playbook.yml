@@ -62,3 +62,19 @@
       name: docker
       state: started
       enabled: true
+
+  - name: Run Backend container
+    docker_container:
+      name: backend
+      image: rmitdominichynes/sdo-2025:backend
+      state: started # ensure container is running
+      restart_policy: always # container restarts if it stops
+      published_ports:
+        - "8080:8080"
+      env:
+        PORT: "8080"
+        DB_HOST: "{{ db_hostname }}"
+        DB_PORT: "5432"
+        DB_USER: foo-user
+        DB_PASSWORD: secret-foo-password
+      container_default_behavior: compatibility
