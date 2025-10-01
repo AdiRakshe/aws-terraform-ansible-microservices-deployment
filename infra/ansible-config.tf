@@ -6,4 +6,3 @@ resource "local_file" "ansible_inventory" {
           backend:
             ansible_host: ${aws_instance.backend_server.public_dns}
     EOF
-}

@@ -1,58 +1,38 @@
-# COSC2759 Assignment 2 - Semester 2, 2025
+# Clarification
+## Section A
+1. **Bash script to automate deployment**
+- Our script should be easy to read, logically structured, and include meaningful comments that explain essential parts of the code. Avoid clutter, inconsistent formatting, or unclear code.
+2. **The Backend Service and Database containers**
+- The Terraform configuration sets up an EC2 instance. This instance can be publicly reached with HTTP requests.
+- Ansible starts up the Backend and Database containers. The Backend container has the correct environment variables to be able to connect to the Database Container.
 
-# Services
+## Evidence
+a. The Backend Container can successfully connect to
+the Database Container.
 
+**I took a screenshot of an `SSH connection to an EC2 instance`, but the image is very wide horizontally. I specified the height and width to display it on `GitHub`, but it isn't showing up correctly and is just displaying a `'?' mark`. Please check `image/SectionA-SSH.png` for the more details.**
 
-## Backend
-This is the Backend Posts Service. It is responsible for talking to the Posts DB, and exposing an internal HTTP API for managing Posts.
+- I have pasted the simplified version below.
 
-### Environment Variables
-| Environment Variable | Purpose                                                 |
-|----------------------|---------------------------------------------------------|
-| PORT                 | Which port will the service listen on for HTTP requests |
-| DB_USER              | Username for connecting to the Backend DB               |
-| DB_PASSWORD          | Password for connecting to the Backend DB               |
-| DB_HOST              | Hostname/Network address for the Backend DB             |
+<image src="./image/SectionA-SSH-new.png">
 
-### Image
-The Backend service image is available at `rmitdominichynes/sdo-2025:backend`.
+</br>
 
-### Dependencies
-The Backend service depends on a PostgreSQL database, with the required migrations. An image for this has been provided, available at `rmitdominichynes/sdo-2025:db`.
+<image src="./image/SectionA-db-log.png">
 
-### Database Configuration
-The PostgreSQL Databse container also requires some environment variables to be configured.
+</br>
 
-|  Environment Variable        |  Purpose                                                  |
-|------------------------------|-----------------------------------------------------------|
-|  POSTGRES_USER               | Username for the Backend Service to use to connect        |
-|  POSTGRES_PASSWORD           | Password for the Backend Service to use to connect        |
-|  POSTGRES_DB                 | "posts"                                                   |
+<image src="./image/SectionA-db-log2.png">
 
-## Frontend
-This is the Frontend Posts Service. It is responsible for serving a UI to users over HTTP. This UI allows them to view and manage Posts.
+</br>
 
-### Environment Variables
-| Environment Variable | Purpose                                                 |
-|----------------------|---------------------------------------------------------|
-| PORT                 | Which port will the service listen on for HTTP requests |
-| BACKEND_URL          | Fully qualified URL for reaching the Backend Service    |
+b. The Backend Container can be reached with HTTP
+requests from the public Internet.
 
-### Image
-The Frontend service image is available at `rmitdominichynes/sdo-2025:frontend`.
+<image src="./image/SectionA-HTTP.png">
 
+</br>
 
-# Running The Services Locally (In Docker)
-1. Run `docker compose up -d` to start the two services, and a postgres database container.
-2. View the Frontend Posts Service at `http://localhost:8081`, and the Backend Posts Service at `http://localhost:8080`.
+- Check the EC2 instance of SectionA from the AWS console.
 
-# Deploying The Services
-
-The services can be deployed to EC2. 
-
-Each container needs: 
-- The correct environment variables configured (refer to the above sections)
-- Security Groups will need to be configured to allow traffic to reach the instances. 
-    - They will also need to be configured to allow the instances to talk to each other, if the services are deployed on different instances.
-    - The PostgreSQL database receives inbound traffic on port `5432`
-    - The ports used by the Backend and Frontend services are configurable through the `PORT` environment variable. Otherwise, it will default to port `8081`.
+<image src="./image/SectionA-5.png">
