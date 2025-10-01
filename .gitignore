@@ -1,5 +1,10 @@
-node_modules
-.env
 .terraform
-terraform.tfstate
-terraform.tfstate.backup
+.terraform.lock.hcl
+posts_Assignment2_key*
+infra/ansible-inventory.yml
+terraform.tfstate*
+terraform.tfstate.backup*
+.terraform.tfstate*
+.DS_Store
+.env
+node_modules
