@@ -17,8 +17,9 @@ Database containers are all deployed on separate EC2 instances.
 </br>
 
 - A Github Actions Workflow exists in the repository that fully automates the deployment process. It sets up all required AWS infrastructure, and runs the services on it.
+
 **AWS Credentials must not be hardcoded or committed to the repository. If AWS Credentials have been committed to the repository, this section will receive a zero**
 
-**This workflow must only run on the `main` branch.**
+**This workflow must only run on the `main` branch**
 
 </br>
