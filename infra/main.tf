@@ -20,7 +20,7 @@ data "aws_ami" "ubuntu" {
     values = ["ubuntu/images/hvm-ssd/ubuntu-jammy-22.04-amd64-server-*"]
   }
 
-filter {
+  filter {
     name   = "virtualization-type"
     values = ["hvm"]
   }
@@ -34,7 +34,7 @@ resource "aws_key_pair" "admin" {
   public_key = file(var.public_key_path)
 }
 
-# Get the host's public ip
+# fetch the host's public ip
 data "external" "user_public_ip" {
   program = ["bash", "-c", "echo '{\"ip\": \"'$(curl -s http://checkip.amazonaws.com)'\"}'"]
 }
@@ -95,6 +95,7 @@ resource "aws_security_group" "backend_security_group" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 }
+
 
 resource "aws_security_group" "db_security_group" {
   name = "db_security_group"
