@@ -101,3 +101,14 @@ jobs:
         run: |
           cd infra/
           terraform validate
+
+      - name: Check and manage existing key pair
+        run: |
+          # Check if the key pair already exists
+          if aws ec2 describe-key-pairs --key-names posts_Assignment2_key --region us-east-1 2>/dev/null; then echo "Key pair already exists, deleting it"
+          aws ec2 delete-key-pair --key-name posts_Assignment2_key --region us-east-1
+            echo "Existing key pair deleted"
+          else
+            echo "No existing key pair found"
+          fi
+
