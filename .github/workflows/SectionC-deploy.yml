@@ -112,3 +112,21 @@ jobs:
             echo "No existing key pair found"
           fi
 
+      - name: Apply Terraform
+        run: |
+          cd infra/
+          terraform apply -var="public_key_path=posts_Assignment2_key.pub" --auto-approve
+
+            cd ..
+
+      - name: Test SSH connectivity
+        run: |
+          echo "Testing SSH connectivity to the each EC2 instance"
+          cd infra/
+
+          # Get instance hostnames
+          frontend_hostname=$(terraform output -raw frontend_public_hostname)
+          backend_hostname=$(terraform output -raw bakend_public_hostname)
+          db_hostname=$(terraform output -raw db_public_hostname)
+
+          
