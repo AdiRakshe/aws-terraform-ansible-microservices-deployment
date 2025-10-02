@@ -1,58 +1,25 @@
-# COSC2759 Assignment 2 - Semester 2, 2025
+# Clarification
+## Section C
+1. **Deployment of containers on separate EC2 instances**
+- The Terraform configuration sets up 3 EC2 instances. Security Groups are configured to allow traffic on the required ports between instances.
+- Only the Frontend Service is publicly reachable.
 
-# Services
+2. **GitHub Actions workflow to deploy infrastructure and application**
+- A GitHub Actions workflow has been created, that automatically fully provisions our AWS infrastructure, and provisions the containers.
+- No hardcoding of personal AWS credentials.
 
+## Evidence
+- The Frontend, Backend, and
+Database containers are all deployed on separate EC2 instances.
 
-## Backend
-This is the Backend Posts Service. It is responsible for talking to the Posts DB, and exposing an internal HTTP API for managing Posts.
+- **Please refresh the status 50-100 times until all three EC2 instances show `2/2 checks passed`, as it takes time for the status to update**
 
-### Environment Variables
-| Environment Variable | Purpose                                                 |
-|----------------------|---------------------------------------------------------|
-| PORT                 | Which port will the service listen on for HTTP requests |
-| DB_USER              | Username for connecting to the Backend DB               |
-| DB_PASSWORD          | Password for connecting to the Backend DB               |
-| DB_HOST              | Hostname/Network address for the Backend DB             |
+</br>
 
-### Image
-The Backend service image is available at `rmitdominichynes/sdo-2025:backend`.
+- A Github Actions Workflow exists in the repository that fully automates the deployment process. It sets up all required AWS infrastructure, and runs the services on it.
 
-### Dependencies
-The Backend service depends on a PostgreSQL database, with the required migrations. An image for this has been provided, available at `rmitdominichynes/sdo-2025:db`.
+- **AWS Credentials must not be hardcoded or committed to the repository. If AWS Credentials have been committed to the repository, this section will receive a zero**
 
-### Database Configuration
-The PostgreSQL Databse container also requires some environment variables to be configured.
+- **This workflow must only run on the `main` branch**
 
-|  Environment Variable        |  Purpose                                                  |
-|------------------------------|-----------------------------------------------------------|
-|  POSTGRES_USER               | Username for the Backend Service to use to connect        |
-|  POSTGRES_PASSWORD           | Password for the Backend Service to use to connect        |
-|  POSTGRES_DB                 | "posts"                                                   |
-
-## Frontend
-This is the Frontend Posts Service. It is responsible for serving a UI to users over HTTP. This UI allows them to view and manage Posts.
-
-### Environment Variables
-| Environment Variable | Purpose                                                 |
-|----------------------|---------------------------------------------------------|
-| PORT                 | Which port will the service listen on for HTTP requests |
-| BACKEND_URL          | Fully qualified URL for reaching the Backend Service    |
-
-### Image
-The Frontend service image is available at `rmitdominichynes/sdo-2025:frontend`.
-
-
-# Running The Services Locally (In Docker)
-1. Run `docker compose up -d` to start the two services, and a postgres database container.
-2. View the Frontend Posts Service at `http://localhost:8081`, and the Backend Posts Service at `http://localhost:8080`.
-
-# Deploying The Services
-
-The services can be deployed to EC2. 
-
-Each container needs: 
-- The correct environment variables configured (refer to the above sections)
-- Security Groups will need to be configured to allow traffic to reach the instances. 
-    - They will also need to be configured to allow the instances to talk to each other, if the services are deployed on different instances.
-    - The PostgreSQL database receives inbound traffic on port `5432`
-    - The ports used by the Backend and Frontend services are configurable through the `PORT` environment variable. Otherwise, it will default to port `8081`.
+</br>
