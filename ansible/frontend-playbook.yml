@@ -1,5 +1,6 @@
-- name: Configure frontend servers
-  hosts: frontend_servers
+---
+- name: Configure backend servers
+  hosts: backend_servers
   remote_user: ubuntu
   become: yes # sudo
   vars:
@@ -68,15 +69,18 @@
       state: started
       enabled: true
 
-  - name: Run Frontend container
+  - name: Run Backend container
     docker_container:
-      name: frontend
-      image: rmitdominichynes/sdo-2025:frontend
+      name: backend
+      image: rmitdominichynes/sdo-2025:backend
       state: started # ensure container is running
       restart_policy: always # container restarts if it stops
       published_ports:
-        - "80:8081"
+        - "8080:8080"
       env:
-        PORT: "8081"
-        BACKEND_URL: "http://{{ backend_hostname }}:8080"
+        PORT: "8080"
+        DB_HOST: "{{ db_hostname }}"
+        DB_PORT: "5432"
+        DB_USER: foo-user
+        DB_PASSWORD: secret-foo-password
       container_default_behavior: compatibility
