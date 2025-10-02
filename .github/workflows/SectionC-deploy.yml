@@ -179,3 +179,25 @@ jobs:
 
           echo "Inventory file content:"
           cat infra/ansible-inventory.yml
+
+      - name: Run Backend playbook
+        run: |
+          export ANSIBLE_HOST_KEY_CHECKING=False
+          export ANSIBLE_SSH_RETRIES=5
+
+          echo "Running Backend playbook"
+
+          cd infra/
+          db_hostname=$(terraform output -raw db_public_hostname)
+          cd ..
+
+      - name: Run Frontend playbook
+        run: |
+          export ANSIBLE_HOST_KEY_CHECKING=False
+          export ANSIBLE_SSH_RETRIES=5
+
+          echo "Running Frontend playbook"
+
+          cd infra/
+          backend_hostname=$(terraform output -raw backend_public_hostname)
+          cd ..
