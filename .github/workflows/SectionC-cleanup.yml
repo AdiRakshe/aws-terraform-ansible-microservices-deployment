@@ -1,0 +1,44 @@
+name: Posts CLEANUP workflow
+
+on:
+  workflow_dispatch:
+
+jobs:
+  destroy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+          aws-region: us-east-1
+
+      - name: Terminate EC2 Instances
+        run: |
+          echo "Terminating EC2 Instances"
+
+          # Find and terminate instances with Posts_ prefix
+          instance_ids=$(aws ec2 describe-instances \
+            --filters "Name=tag:Name,Values=Posts_*" \
+                      "Name=instance-state-name,Values=running,stopped,stopping,pending" \
+            --query "Reservations[].Instances[].InstanceId" \
+            --output text \
+            --region us-east-1)
+
+          if [ -n "$instance_ids" ]; then
+            echo "Found instances to terminate: $instance_ids"
+            aws ec2 terminate-instances --instance-ids $instance_ids --region us-east-1
+            echo "Termination initiated. Waiting for completion"
+
+            # Wait for instances to terminate
+            aws ec2 wait instance-terminated --instance-ids $instance_ids --region us-east-1
+            echo "Instances terminated successfully"
+          else
+            echo "No instances found to terminate"
+          fi
