@@ -24,10 +24,10 @@ jobs:
 
       - name: Save SSH Private Key
         run: |
-          # Save the private key from secret (plain text, no base64 encoding)
+          # Save the private key from secret
           echo "${{ secrets.POSTS_SSH_PRIVATE_KEY }}" > infra/posts_Assignment2_key
 
-          # Set proper permissions (critical for SSH)
+          # Set proper permissions
           chmod 600 infra/posts_Assignment2_key
 
           # Verify the key format
@@ -62,7 +62,7 @@ jobs:
 
       - name: Save SSH Public Key
         run: |
-          # Save the public key from secret (plain text, no base64 encoding)
+          # Save the public key from secret
           echo "${{ secrets.POSTS_SSH_PUBLIC_KEY }}" > infra/posts_Assignment2_key.pub
           chmod 644 infra/posts_Assignment2_key.pub
 
