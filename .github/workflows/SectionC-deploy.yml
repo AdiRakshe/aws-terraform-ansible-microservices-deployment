@@ -180,6 +180,9 @@ jobs:
           echo "Inventory file content:"
           cat infra/ansible-inventory.yml
 
+          # Run the DB playbook
+          ansible-playbook -i infra/ansible-inventory.yml ansible/db-playbook.yml
+
       - name: Run Backend playbook
         run: |
           export ANSIBLE_HOST_KEY_CHECKING=False
@@ -191,6 +194,9 @@ jobs:
           db_hostname=$(terraform output -raw db_public_hostname)
           cd ..
 
+          # Run the Backend playbook with DB hostname
+          ansible-playbook -i infra/ansible-inventory.yml ansible/backend-playbook.yml -e "db_hostname=$db_hostname"
+
       - name: Run Frontend playbook
         run: |
           export ANSIBLE_HOST_KEY_CHECKING=False
@@ -201,3 +207,6 @@ jobs:
           cd infra/
           backend_hostname=$(terraform output -raw backend_public_hostname)
           cd ..
+
+          # Run the Frontend playbook with Backend hostname
+          ansible-playbook -i infra/ansible-inventory.yml ansible/frontend-playbook.yml -e "backend_hostname=$backend_hostname"
