@@ -183,11 +183,7 @@ jobs:
           echo "Inventory file content:"
           cat infra/ansible-inventory.yml
 
-          # Run playbook with verbose output for debugging
-          ansible-playbook ansible/db-playbook.yml \
-            -i infra/ansible-inventory.yml \
-            --private-key=infra/posts_Assignment2_key \
-            -vv
+
 
       - name: Run Backend playbook
         run: |
@@ -200,11 +196,7 @@ jobs:
           db_hostname=$(terraform output -raw db_public_hostname)
           cd ..
 
-          ansible-playbook ansible/backend-playbook.yml \
-            -i infra/ansible-inventory.yml \
-            --private-key=infra/posts_Assignment2_key \
-            --extra-vars "db_hostname=${db_hostname}" \
-            -vv
+
 
       - name: Run Frontend playbook
         run: |
@@ -217,8 +209,4 @@ jobs:
           backend_hostname=$(terraform output -raw backend_public_hostname)
           cd ..
 
-          ansible-playbook ansible/frontend-playbook.yml \
-            -i infra/ansible-inventory.yml \
-            --private-key=infra/posts_Assignment2_key \
-            --extra-vars "backend_hostname=${backend_hostname}" \
-            -vv
+
