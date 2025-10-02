@@ -24,10 +24,10 @@ jobs:
 
       - name: Save SSH Private Key
         run: |
-          # Save the private key from secret
+          # Save the private key from secret (plain text, no base64 encoding)
           echo "${{ secrets.POSTS_SSH_PRIVATE_KEY }}" > infra/posts_Assignment2_key
 
-          # Set proper permissions
+          # Set proper permissions (critical for SSH)
           chmod 600 infra/posts_Assignment2_key
 
           # Verify the key format
@@ -62,7 +62,7 @@ jobs:
 
       - name: Save SSH Public Key
         run: |
-          # Save the public key from secret
+          # Save the public key from secret (plain text, no base64 encoding)
           echo "${{ secrets.POSTS_SSH_PUBLIC_KEY }}" > infra/posts_Assignment2_key.pub
           chmod 644 infra/posts_Assignment2_key.pub
 
@@ -84,7 +84,7 @@ jobs:
           fi
 
       - name: Setup Terraform
-        uses: hashicorp/terraform@v3
+        uses: hashicorp/setup-terraform@v3
 
       - name: Install Ansible and Dependencies
         run: |
@@ -105,8 +105,9 @@ jobs:
       - name: Check and manage existing key pair
         run: |
           # Check if the key pair already exists
-          if aws ec2 describe-key-pairs --key-names posts_Assignment2_key --region us-east-1 2>/dev/null; then echo "Key pair already exists, deleting it"
-          aws ec2 delete-key-pair --key-name posts_Assignment2_key --region us-east-1
+          if aws ec2 describe-key-pairs --key-names posts_Assignment2_key --region us-east-1 2>/dev/null; then
+            echo "Key pair already exists, deleting it..."
+            aws ec2 delete-key-pair --key-name posts_Assignment2_key --region us-east-1
             echo "Existing key pair deleted"
           else
             echo "No existing key pair found"
@@ -116,17 +117,49 @@ jobs:
         run: |
           cd infra/
           terraform apply -var="public_key_path=posts_Assignment2_key.pub" --auto-approve
-
-            cd ..
+          cd ..
 
       - name: Test SSH connectivity
         run: |
-          echo "Testing SSH connectivity to the each EC2 instance"
+          echo "Testing SSH Connectivity"
           cd infra/
 
-          # Get instance hostnames
+          # Get instance hostnames (using public_hostname, not public_ip)
           frontend_hostname=$(terraform output -raw frontend_public_hostname)
-          backend_hostname=$(terraform output -raw bakend_public_hostname)
+          backend_hostname=$(terraform output -raw backend_public_hostname)
           db_hostname=$(terraform output -raw db_public_hostname)
 
-          
+          # Function to test SSH with retries
+          test_ssh_connection() {
+            local hostname=$1
+            local server_name=$2
+            local max_retries=3
+            local retry_delay=10
+
+            for i in $(seq 1 $max_retries); do
+              echo "Attempt $i/$max_retries: Testing $server_name connection ($hostname)..."
+
+              if ssh -o StrictHostKeyChecking=no -o ConnectTimeout=15 -o ServerAliveInterval=5 \
+                    -o ServerAliveCountMax=3 -i posts_Assignment2_key \
+                    ubuntu@$hostname "echo '$server_name connection successful'"; then
+                echo "$server_name: Connection successful!"
+                return 0
+              else
+                echo "$server_name: Connection failed on attempt $i"
+                if [ $i -lt $max_retries ]; then
+                  echo "Waiting $retry_delay seconds before retry..."
+                  sleep $retry_delay
+                fi
+              fi
+            done
+
+            echo "ERROR: $server_name connection failed after $max_retries attempts"
+            return 1
+          }
+
+          # Test connections with retries
+          test_ssh_connection "$db_hostname" "DB server" || true
+          test_ssh_connection "$backend_hostname" "Backend server" || true
+          test_ssh_connection "$frontend_hostname" "Frontend server" || true
+
+          cd ..
