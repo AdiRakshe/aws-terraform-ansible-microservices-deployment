@@ -24,10 +24,10 @@ jobs:
 
       - name: Save SSH Private Key
         run: |
-          # Save the private key from secret (plain text, no base64 encoding)
+          # Save the private key from secret
           echo "${{ secrets.POSTS_SSH_PRIVATE_KEY }}" > infra/posts_Assignment2_key
 
-          # Set proper permissions (critical for SSH)
+          # Set permissions
           chmod 600 infra/posts_Assignment2_key
 
           # Verify the key format
@@ -62,7 +62,7 @@ jobs:
 
       - name: Save SSH Public Key
         run: |
-          # Save the public key from secret (plain text, no base64 encoding)
+          # Save the public key from secret
           echo "${{ secrets.POSTS_SSH_PUBLIC_KEY }}" > infra/posts_Assignment2_key.pub
           chmod 644 infra/posts_Assignment2_key.pub
 
@@ -106,7 +106,7 @@ jobs:
         run: |
           # Check if the key pair already exists
           if aws ec2 describe-key-pairs --key-names posts_Assignment2_key --region us-east-1 2>/dev/null; then
-            echo "Key pair already exists, deleting it..."
+            echo "Key pair already exists, deleting it"
             aws ec2 delete-key-pair --key-name posts_Assignment2_key --region us-east-1
             echo "Existing key pair deleted"
           else
@@ -129,7 +129,7 @@ jobs:
           backend_hostname=$(terraform output -raw backend_public_hostname)
           db_hostname=$(terraform output -raw db_public_hostname)
 
-          # Function to test SSH with retries
+          # Test SSH with retries
           test_ssh_connection() {
             local hostname=$1
             local server_name=$2
@@ -163,3 +163,19 @@ jobs:
           test_ssh_connection "$frontend_hostname" "Frontend server" || true
 
           cd ..
+
+      - name: Run DB playbook
+        run: |
+          export ANSIBLE_HOST_KEY_CHECKING=False
+          export ANSIBLE_SSH_RETRIES=5
+
+          echo "Running DB playbook"
+
+          # Check if inventory file exists
+          if [ ! -f infra/ansible-inventory.yml ]; then
+            echo "ERROR: Ansible inventory file not found!"
+            exit 1
+          fi
+
+          echo "Inventory file content:"
+          cat infra/ansible-inventory.yml
