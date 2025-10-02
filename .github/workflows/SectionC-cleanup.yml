@@ -101,3 +101,31 @@ jobs:
                 if aws ec2 delete-security-group --group-id "$sg_id" --region us-east-1; then
                   echo "Security group $sg_name deleted successfully"
 
+      - name: Verify Cleanup
+        run: |
+          echo "Verifying Cleanup"
+
+          # Check for remaining instances
+          remaining_instances=$(aws ec2 describe-instances \
+            --filters "Name=tag:Name,Values=Posts_*" \
+                      "Name=instance-state-name,Values=running,stopped,stopping,pending" \
+            --query "Reservations[].Instances[].InstanceId" \
+            --output text \
+            --region us-east-1)
+
+          if [ -z "$remaining_instances" ]; then
+            echo "All Posts instances have been terminated"
+          else
+            echo "Warning: Some instances may still exist: $remaining_instances"
+          fi
+
+          # Check for remaining security groups
+          for sg_name in "frontend_security_group" "backend_security_group" "db_security_group"; do
+            if aws ec2 describe-security-groups --filters "Name=group-name,Values=$sg_name" --region us-east-1 2>/dev/null | grep -q "$sg_name"; then
+              echo "Warning: Security group $sg_name still exists"
+            else
+              echo "Security group $sg_name has been deleted"
+            fi
+          done
+
+          echo "Cleanup Complete"
