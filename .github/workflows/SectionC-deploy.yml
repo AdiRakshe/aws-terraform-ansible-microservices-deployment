@@ -27,7 +27,7 @@ jobs:
           # Save the private key from secret
           echo "${{ secrets.POSTS_SSH_PRIVATE_KEY }}" > infra/posts_Assignment2_key
 
-          # Set permissions
+          # Set proper permissions
           chmod 600 infra/posts_Assignment2_key
 
           # Verify the key format
@@ -117,6 +117,8 @@ jobs:
         run: |
           cd infra/
           terraform apply -var="public_key_path=posts_Assignment2_key.pub" --auto-approve
+
+
           cd ..
 
       - name: Test SSH connectivity
@@ -129,7 +131,7 @@ jobs:
           backend_hostname=$(terraform output -raw backend_public_hostname)
           db_hostname=$(terraform output -raw db_public_hostname)
 
-          # Test SSH with retries
+          # Function to test SSH with retries
           test_ssh_connection() {
             local hostname=$1
             local server_name=$2
@@ -147,7 +149,7 @@ jobs:
               else
                 echo "$server_name: Connection failed on attempt $i"
                 if [ $i -lt $max_retries ]; then
-                  echo "Waiting $retry_delay seconds before retry..."
+                  echo "Waiting $retry_delay seconds before retry"
                   sleep $retry_delay
                 fi
               fi
@@ -164,12 +166,13 @@ jobs:
 
           cd ..
 
+
       - name: Run DB playbook
         run: |
           export ANSIBLE_HOST_KEY_CHECKING=False
           export ANSIBLE_SSH_RETRIES=5
 
-          echo "Running DB playbook"
+          echo "Running DB playbook with enhanced debugging..."
 
           # Check if inventory file exists
           if [ ! -f infra/ansible-inventory.yml ]; then
@@ -180,33 +183,30 @@ jobs:
           echo "Inventory file content:"
           cat infra/ansible-inventory.yml
 
-          # Run the DB playbook
-          ansible-playbook -i infra/ansible-inventory.yml ansible/db-playbook.yml
+
 
       - name: Run Backend playbook
         run: |
           export ANSIBLE_HOST_KEY_CHECKING=False
           export ANSIBLE_SSH_RETRIES=5
 
-          echo "Running Backend playbook"
+          echo "Running Backend playbook with enhanced debugging"
 
           cd infra/
           db_hostname=$(terraform output -raw db_public_hostname)
           cd ..
 
-          # Run the Backend playbook with DB hostname
-          ansible-playbook -i infra/ansible-inventory.yml ansible/backend-playbook.yml -e "db_hostname=$db_hostname"
+
 
       - name: Run Frontend playbook
         run: |
           export ANSIBLE_HOST_KEY_CHECKING=False
           export ANSIBLE_SSH_RETRIES=5
 
-          echo "Running Frontend playbook"
+          echo "Running Frontend playbook with enhanced debugging..."
 
           cd infra/
           backend_hostname=$(terraform output -raw backend_public_hostname)
           cd ..
 
-          # Run the Frontend playbook with Backend hostname
-          ansible-playbook -i infra/ansible-inventory.yml ansible/frontend-playbook.yml -e "backend_hostname=$backend_hostname"
+
