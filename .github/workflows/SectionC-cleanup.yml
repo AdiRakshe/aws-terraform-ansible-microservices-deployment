@@ -34,7 +34,7 @@ jobs:
           if [ -n "$instance_ids" ]; then
             echo "Found instances to terminate: $instance_ids"
             aws ec2 terminate-instances --instance-ids $instance_ids --region us-east-1
-            echo "Termination initiated. Waiting for completion"
+            echo "Termination initiated. Waiting for completion..."
 
             # Wait for instances to terminate
             aws ec2 wait instance-terminated --instance-ids $instance_ids --region us-east-1
@@ -107,7 +107,7 @@ jobs:
                     # Show detailed error for debugging
                     aws ec2 delete-security-group --group-id "$sg_id" --region us-east-1 2>&1 || true
                   else
-                    echo "Retry $i/3: Waiting"
+                    echo "Retry $i/3: Waiting..."
                     sleep 5
                   fi
                 fi

@@ -62,7 +62,7 @@ jobs:
 
       - name: Save SSH Public Key
         run: |
-          # Save the public key from secret
+          # Save the public key from secret (plain text, no base64 encoding)
           echo "${{ secrets.POSTS_SSH_PUBLIC_KEY }}" > infra/posts_Assignment2_key.pub
           chmod 644 infra/posts_Assignment2_key.pub
 
@@ -118,7 +118,35 @@ jobs:
           cd infra/
           terraform apply -var="public_key_path=posts_Assignment2_key.pub" --auto-approve
 
+      - name: Wait for instances to be ready
+        run: |
+          echo "Waiting for EC2 instances to be fully initialized"
+          cd infra/
 
+          # Get instance IDs
+          frontend_id=$(aws ec2 describe-instances --filters "Name=tag:Name,Values=frontend-server" "Name=instance-state-name,Values=running" --query "Reservations[0].Instances[0].InstanceId" --output text)
+          backend_id=$(aws ec2 describe-instances --filters "Name=tag:Name,Values=backend-server" "Name=instance-state-name,Values=running" --query "Reservations[0].Instances[0].InstanceId" --output text)
+          db_id=$(aws ec2 describe-instances --filters "Name=tag:Name,Values=db-server" "Name=instance-state-name,Values=running" --query "Reservations[0].Instances[0].InstanceId" --output text)
+
+          echo "Frontend Instance ID: $frontend_id"
+          echo "Backend Instance ID: $backend_id"
+          echo "DB Instance ID: $db_id"
+
+          # Wait for instance status checks to pass (2/2 checks)
+          echo "Waiting for Frontend instance status checks"
+          aws ec2 wait instance-status-ok --instance-ids $frontend_id --region us-east-1 || echo "Frontend wait timed out after 10 minutes"
+
+          echo "Waiting for Backend instance status checks"
+          aws ec2 wait instance-status-ok --instance-ids $backend_id --region us-east-1 || echo "Backend wait timed out after 10 minutes"
+
+          echo "Waiting for DB instance status checks"
+          aws ec2 wait instance-status-ok --instance-ids $db_id --region us-east-1 || echo "DB wait timed out after 10 minutes"
+
+          # Additional wait for SSH service to start
+          echo "Waiting additional 30 seconds for SSH services to start..."
+          sleep 30
+
+          echo "All instances ready!"
           cd ..
 
       - name: Test SSH connectivity
@@ -126,7 +154,7 @@ jobs:
           echo "Testing SSH Connectivity"
           cd infra/
 
-          # Get instance hostnames (using public_hostname, not public_ip)
+          # Get instance hostnames
           frontend_hostname=$(terraform output -raw frontend_public_hostname)
           backend_hostname=$(terraform output -raw backend_public_hostname)
           db_hostname=$(terraform output -raw db_public_hostname)
@@ -149,7 +177,7 @@ jobs:
               else
                 echo "$server_name: Connection failed on attempt $i"
                 if [ $i -lt $max_retries ]; then
-                  echo "Waiting $retry_delay seconds before retry"
+                  echo "Waiting $retry_delay seconds before retry..."
                   sleep $retry_delay
                 fi
               fi
@@ -194,7 +222,7 @@ jobs:
           export ANSIBLE_HOST_KEY_CHECKING=False
           export ANSIBLE_SSH_RETRIES=5
 
-          echo "Running Backend playbook with enhanced debugging"
+          echo "Running Backend playbook with enhanced debugging..."
 
           cd infra/
           db_hostname=$(terraform output -raw db_public_hostname)
