@@ -96,7 +96,7 @@ jobs:
             if [ "$sg_id" != "None" ] && [ -n "$sg_id" ]; then
               echo "Deleting security group: $sg_name (ID: $sg_id)"
 
-              # Retry logic for deletion
+              # Retry for deletion
               for i in {1..3}; do
                 if aws ec2 delete-security-group --group-id "$sg_id" --region us-east-1; then
                   echo "Security group $sg_name deleted successfully"

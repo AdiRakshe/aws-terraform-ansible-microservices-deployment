@@ -30,33 +30,15 @@ jobs:
           # Set proper permissions
           chmod 600 infra/posts_Assignment2_key
 
-          # Verify the key format
-          echo "Verifying SSH key format"
-          if [ -f infra/posts_Assignment2_key ]; then
-            echo "Key file exists"
-            ls -la infra/posts_Assignment2_key
+          # Verify the key exists
+          if [ ! -f infra/posts_Assignment2_key ]; then
+            echo "ERROR: Private key file not created"
+            exit 1
+          fi
 
-            # Check if key starts with correct header
-            if grep -q "BEGIN OPENSSH PRIVATE KEY" infra/posts_Assignment2_key; then
-              echo "Key has correct OpenSSH format"
-            else
-              echo "ERROR: Key does not have OpenSSH format"
-              exit 1
-            fi
-
-            # Validate key using ssh-keygen
-            echo "Validating key integrity:"
-            if ssh-keygen -y -f infra/posts_Assignment2_key > /tmp/test_pub.key 2>&1; then
-              echo "Key validation successful"
-              echo "Generated public key:"
-              cat /tmp/test_pub.key
-            else
-              echo "ERROR: Key validation failed"
-              ssh-keygen -y -f infra/posts_Assignment2_key 2>&1 || true
-              exit 1
-            fi
-          else
-            echo "ERROR: Key file not created"
+          # Validate key format
+          if ! ssh-keygen -y -f infra/posts_Assignment2_key > /dev/null 2>&1; then
+            echo "ERROR: Invalid SSH key format"
             exit 1
           fi
 
@@ -66,20 +48,14 @@ jobs:
           echo "${{ secrets.POSTS_SSH_PUBLIC_KEY }}" > infra/posts_Assignment2_key.pub
           chmod 644 infra/posts_Assignment2_key.pub
 
-          # Verify public key format
-          echo "Verifying public key:"
-          if [ -f infra/posts_Assignment2_key.pub ]; then
-            cat infra/posts_Assignment2_key.pub
-
-            # Check if public key starts with ssh-ed25519
-            if grep -q "^ssh-ed25519" infra/posts_Assignment2_key.pub; then
-              echo "Public key format is correct"
-            else
-              echo "ERROR: Public key format is incorrect"
-              exit 1
-            fi
-          else
+          # Verify public key exists and has correct format
+          if [ ! -f infra/posts_Assignment2_key.pub ]; then
             echo "ERROR: Public key file not created"
+            exit 1
+          fi
+
+          if ! grep -q "^ssh-ed25519" infra/posts_Assignment2_key.pub; then
+            echo "ERROR: Public key format is incorrect"
             exit 1
           fi
 
@@ -208,14 +184,10 @@ jobs:
             exit 1
           fi
 
-          echo "Inventory file content:"
-          cat infra/ansible-inventory.yml
-
-          # Run playbook with verbose output for debugging
+          # Run DB playbook
           ansible-playbook ansible/db-playbook.yml \
             -i infra/ansible-inventory.yml \
-            --private-key=infra/posts_Assignment2_key \
-            -vv
+            --private-key=infra/posts_Assignment2_key
 
       - name: Run Backend playbook
         run: |
@@ -228,12 +200,11 @@ jobs:
           db_hostname=$(terraform output -raw db_public_hostname)
           cd ..
           
-          # Run playbook with verbose output for debugging
+          # Run Backend playbook
           ansible-playbook ansible/backend-playbook.yml \
             -i infra/ansible-inventory.yml \
             --private-key=infra/posts_Assignment2_key \
-            --extra-vars "db_hostname=${db_hostname}" \
-            -vv
+            --extra-vars "db_hostname=${db_hostname}"
 
       - name: Run Frontend playbook
         run: |
@@ -246,9 +217,8 @@ jobs:
           backend_hostname=$(terraform output -raw backend_public_hostname)
           cd ..
           
-          # Run playbook with verbose output for debugging
+          # Run Frontend playbook
           ansible-playbook ansible/frontend-playbook.yml \
             -i infra/ansible-inventory.yml \
             --private-key=infra/posts_Assignment2_key \
-            --extra-vars "backend_hostname=${backend_hostname}" \
-            -vv
+            --extra-vars "backend_hostname=${backend_hostname}"
