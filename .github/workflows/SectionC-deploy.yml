@@ -62,7 +62,7 @@ jobs:
 
       - name: Save SSH Public Key
         run: |
-          # Save the public key from secret (plain text, no base64 encoding)
+          # Save the public key from secret
           echo "${{ secrets.POSTS_SSH_PUBLIC_KEY }}" > infra/posts_Assignment2_key.pub
           chmod 644 infra/posts_Assignment2_key.pub
 
@@ -143,7 +143,7 @@ jobs:
           aws ec2 wait instance-status-ok --instance-ids $db_id --region us-east-1 || echo "DB wait timed out after 10 minutes"
 
           # Additional wait for SSH service to start
-          echo "Waiting additional 30 seconds for SSH services to start..."
+          echo "Waiting additional 30 seconds for SSH services to start"
           sleep 30
 
           echo "All instances ready!"
@@ -154,7 +154,7 @@ jobs:
           echo "Testing SSH Connectivity"
           cd infra/
 
-          # Get instance hostnames
+          # Get instance hostnames (using public_hostname, not public_ip)
           frontend_hostname=$(terraform output -raw frontend_public_hostname)
           backend_hostname=$(terraform output -raw backend_public_hostname)
           db_hostname=$(terraform output -raw db_public_hostname)
@@ -167,7 +167,7 @@ jobs:
             local retry_delay=10
 
             for i in $(seq 1 $max_retries); do
-              echo "Attempt $i/$max_retries: Testing $server_name connection ($hostname)..."
+              echo "Attempt $i/$max_retries: Testing $server_name connection ($hostname)"
 
               if ssh -o StrictHostKeyChecking=no -o ConnectTimeout=15 -o ServerAliveInterval=5 \
                     -o ServerAliveCountMax=3 -i posts_Assignment2_key \
@@ -177,7 +177,7 @@ jobs:
               else
                 echo "$server_name: Connection failed on attempt $i"
                 if [ $i -lt $max_retries ]; then
-                  echo "Waiting $retry_delay seconds before retry..."
+                  echo "Waiting $retry_delay seconds before retry"
                   sleep $retry_delay
                 fi
               fi
@@ -200,7 +200,7 @@ jobs:
           export ANSIBLE_HOST_KEY_CHECKING=False
           export ANSIBLE_SSH_RETRIES=5
 
-          echo "Running DB playbook with enhanced debugging..."
+          echo "Running DB playbook"
 
           # Check if inventory file exists
           if [ ! -f infra/ansible-inventory.yml ]; then
@@ -211,30 +211,44 @@ jobs:
           echo "Inventory file content:"
           cat infra/ansible-inventory.yml
 
-
+          # Run playbook with verbose output for debugging
+          ansible-playbook ansible/db-playbook.yml \
+            -i infra/ansible-inventory.yml \
+            --private-key=infra/posts_Assignment2_key \
+            -vv
 
       - name: Run Backend playbook
         run: |
           export ANSIBLE_HOST_KEY_CHECKING=False
           export ANSIBLE_SSH_RETRIES=5
 
-          echo "Running Backend playbook with enhanced debugging..."
+          echo "Running Backend playbook"
 
           cd infra/
           db_hostname=$(terraform output -raw db_public_hostname)
           cd ..
-
-
+          
+          # Run playbook with verbose output for debugging
+          ansible-playbook ansible/backend-playbook.yml \
+            -i infra/ansible-inventory.yml \
+            --private-key=infra/posts_Assignment2_key \
+            --extra-vars "db_hostname=${db_hostname}" \
+            -vv
 
       - name: Run Frontend playbook
         run: |
           export ANSIBLE_HOST_KEY_CHECKING=False
           export ANSIBLE_SSH_RETRIES=5
 
-          echo "Running Frontend playbook with enhanced debugging..."
+          echo "Running Frontend playbook"
 
           cd infra/
           backend_hostname=$(terraform output -raw backend_public_hostname)
           cd ..
-
-
+          
+          # Run playbook with verbose output for debugging
+          ansible-playbook ansible/frontend-playbook.yml \
+            -i infra/ansible-inventory.yml \
+            --private-key=infra/posts_Assignment2_key \
+            --extra-vars "backend_hostname=${backend_hostname}" \
+            -vv
