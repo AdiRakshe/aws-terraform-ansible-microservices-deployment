@@ -34,6 +34,7 @@ jobs:
           echo "Verifying SSH key format"
           if [ -f infra/posts_Assignment2_key ]; then
             echo "Key file exists"
+            ls -la infra/posts_Assignment2_key
 
             # Check if key starts with correct header
             if grep -q "BEGIN OPENSSH PRIVATE KEY" infra/posts_Assignment2_key; then
@@ -66,6 +67,8 @@ jobs:
           # Verify public key format
           echo "Verifying public key:"
           if [ -f infra/posts_Assignment2_key.pub ]; then
+            cat infra/posts_Assignment2_key.pub
+
             # Check if public key starts with ssh-ed25519
             if grep -q "^ssh-ed25519" infra/posts_Assignment2_key.pub; then
               echo "Public key format is correct"
@@ -162,7 +165,7 @@ jobs:
             local retry_delay=10
 
             for i in $(seq 1 $max_retries); do
-              echo "Attempt $i/$max_retries: Testing $server_name connection ($hostname)"
+              echo "Attempt $i/$max_retries: Testing $server_name connection ($hostname)..."
 
               if ssh -o StrictHostKeyChecking=no -o ConnectTimeout=15 -o ServerAliveInterval=5 \
                     -o ServerAliveCountMax=3 -i posts_Assignment2_key \
@@ -195,7 +198,7 @@ jobs:
           export ANSIBLE_HOST_KEY_CHECKING=False
           export ANSIBLE_SSH_RETRIES=5
 
-          echo "Running DB playbook"
+          echo "Running DB playbook with enhanced debugging"
 
           # Check if inventory file exists
           if [ ! -f infra/ansible-inventory.yml ]; then
@@ -203,41 +206,45 @@ jobs:
             exit 1
           fi
 
-          # Run DB playbook
+          echo "Inventory file content:"
+          cat infra/ansible-inventory.yml
+
+          # Run playbook with verbose output for debugging
           ansible-playbook ansible/db-playbook.yml \
             -i infra/ansible-inventory.yml \
-            --private-key=infra/posts_Assignment2_key
+            --private-key=infra/posts_Assignment2_key \
+            -vv
 
       - name: Run Backend playbook
         run: |
           export ANSIBLE_HOST_KEY_CHECKING=False
           export ANSIBLE_SSH_RETRIES=5
 
-          echo "Running Backend playbook"
+          echo "Running Backend playbook with enhanced debugging"
 
           cd infra/
           db_hostname=$(terraform output -raw db_public_hostname)
           cd ..
 
-          # Run Backend playbook
           ansible-playbook ansible/backend-playbook.yml \
             -i infra/ansible-inventory.yml \
             --private-key=infra/posts_Assignment2_key \
-            --extra-vars "db_hostname=${db_hostname}"
+            --extra-vars "db_hostname=${db_hostname}" \
+            -vv
 
       - name: Run Frontend playbook
         run: |
           export ANSIBLE_HOST_KEY_CHECKING=False
           export ANSIBLE_SSH_RETRIES=5
 
-          echo "Running Frontend playbook"
+          echo "Running Frontend playbook with enhanced debugging"
 
           cd infra/
           backend_hostname=$(terraform output -raw backend_public_hostname)
           cd ..
 
-          # Run Frontend playbook
           ansible-playbook ansible/frontend-playbook.yml \
             -i infra/ansible-inventory.yml \
             --private-key=infra/posts_Assignment2_key \
-            --extra-vars "backend_hostname=${backend_hostname}"
+            --extra-vars "backend_hostname=${backend_hostname}" \
+            -vv
