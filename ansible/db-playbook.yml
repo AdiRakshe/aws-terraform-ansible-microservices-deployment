@@ -1,3 +1,4 @@
+---
 - name: Configure db servers
   hosts: db_servers
   remote_user: ubuntu
@@ -5,6 +6,7 @@
   vars:
     ansible_ssh_extra_args: "-o StrictHostKeyChecking=accept-new -o ConnectTimeout=30" # automatically accept new ssh connections with timeout
     ansible_python_interpreter: /usr/bin/python3 # use python3
+
 
   tasks:
   # ensure apt is updated
