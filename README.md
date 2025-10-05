@@ -7,6 +7,8 @@
 - Ansible starts up the Backend and Database containers. The Backend container has the correct environment variables to be able to connect to the Database Container.
 
 ## Evidence
+The Backend Service and Database containers are deployed on at least one EC2 instance:
+
 a. The Backend Container can successfully connect to
 the Database Container.
 
