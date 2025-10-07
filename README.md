@@ -12,19 +12,15 @@ The Backend Service and Database containers are deployed on at least one EC2 ins
 a. The Backend Container can successfully connect to
 the Database Container.
 
-**I took a screenshot of an `SSH connection to an EC2 instance`, but the image is very wide horizontally. I specified the height and width to display it on `GitHub`, but it isn't showing up correctly and is just displaying a `'?' mark`. Please check `image/SectionA-SSH.png` for the more details.**
-
-- I have pasted the simplified version below.
-
-<image src="./image/SectionA-SSH-new.png">
+<image src="./image/SectionA-ssh-fast.png">
 
 </br>
 
-<image src="./image/SectionA-db-log.png">
+<image src="./image/SectionA-ssh-last.png">
 
 </br>
 
-<image src="./image/SectionA-db-log2.png">
+<image src="./image/SectionA-backend-db.png">
 
 </br>
 
@@ -37,4 +33,4 @@ requests from the public Internet.
 
 - Check the EC2 instance of SectionA from the AWS console.
 
-<image src="./image/SectionA-5.png">
+<image src="./image/SectionA-AWS.png">
