@@ -11,6 +11,7 @@ provider "aws" {
   region = "us-east-1"
 }
 
+
 # configure Ubuntu machine image
 data "aws_ami" "ubuntu" {
   most_recent = true
