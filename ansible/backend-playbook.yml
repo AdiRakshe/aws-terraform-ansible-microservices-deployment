@@ -5,8 +5,10 @@
   vars:
     ansible_ssh_extra_args: "-o StrictHostKeyChecking=accept-new -o ConnectTimeout=30" # automatically accept new ssh connections with timeout
     ansible_python_interpreter: /usr/bin/python3 # use python3
+
   tasks:
-  # ensure api is updated
+  # ensure apt is updated
+  - name: Update apt
     apt:
       update_cache: yes
       cache_valid_time: 3600
@@ -25,7 +27,6 @@
       state: latest
       update_cache: true
 
-
   - name: Install required system packages for Docker
     apt:
       pkg:
@@ -39,12 +40,11 @@
       state: latest
       update_cache: true
 
-
+# ensure python docker module is installed
   - name: Install Docker python module
     pip:
       name: docker
       state: latest
-
 
   - name: Add Docker GPG apt Key
     apt_key:
@@ -53,7 +53,7 @@
 
   - name: Add Docker Repository
     apt_repository:
-      repo: deb https://download.docker.com/linux/ubunt jammy stable
+      repo: deb https://download.docker.com/linux/ubuntu jammy stable
       state: present
 
   - name: Update apt and install docker-ce
@@ -62,13 +62,11 @@
       state: latest
       update_cache: true
 
-
   - name: Ensure Docker is running
     service:
       name: docker
       state: started
       enabled: true
-
 
   - name: Run Backend container
     docker_container:
