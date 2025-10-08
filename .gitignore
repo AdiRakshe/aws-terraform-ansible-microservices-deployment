@@ -8,3 +8,17 @@ terraform.tfstate.backup*
 .DS_Store*
 .env
 node_modules
+Thumbs.db*
+ehthumbs.db*
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.tmp
+*temp
+~$*
+*.cab
+*.msi
+*.msm
+*.msp
+*.bak
+*.swp
+*~
