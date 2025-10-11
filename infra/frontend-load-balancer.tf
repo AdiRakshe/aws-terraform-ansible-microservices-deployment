@@ -78,3 +78,24 @@ resource "aws_lb_listener" "my_alb_listener" {
     target_group_arn = aws_lb_target_group.posts_tg.arn
   }
 }
+
+# application load balancer (take a few minutes to be made)
+resource "aws_lb" "posts_alb" {
+  name               = "frontend-alb"
+  internal           = false
+  load_balancer_type = "application"
+  security_groups    = [aws_security_group.frontend_alb_security_group.id]
+  subnets            = [aws_default_subnet.default_az1.id, aws_default_subnet.default_az2.id, aws_default_subnet.default_az3.id, aws_default_subnet.default_az4.id, aws_default_subnet.default_az5.id, aws_default_subnet.default_az6.id]
+
+
+# sends logs to the s3 bucket
+access_logs {
+    enabled  = true
+    bucket  = "posts-assignment2"
+    prefix  = "alb"
+  }
+
+  tags = {
+    Name = "Frontend_ALB"
+  }
+}
