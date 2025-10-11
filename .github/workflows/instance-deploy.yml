@@ -89,3 +89,25 @@ jobs:
 
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
+
+      - name: Install Ansible
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-pip
+          pip3 install --user ansible
+
+      - name: Initialise Terraform
+        run: |
+          cd infra/
+          terraform init
+
+      - name: Validate Terraform
+        run: |
+          cd infra/
+          terraform validate
+
+      - name: Check if Terraform state file exists in S3
+        id: check_state
+        run: |
+          BUCKET_NAME="posts-assignment2"
+          STATE_FILE="terraform.tfstate"
