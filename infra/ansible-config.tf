@@ -3,12 +3,16 @@ resource "local_file" "ansible_inventory" {
     content = <<-EOF
       frontend_servers:
         hosts:
-          frontend:
-            ansible_host: ${aws_instance.frontend_server.public_dns}
+          frontend1:
+            ansible_host: ${aws_instance.frontend_server_1.public_dns}
+          frontend2:
+            ansible_host: ${aws_instance.frontend_server_2.public_dns}
       backend_servers:
         hosts:
-          backend:
-            ansible_host: ${aws_instance.backend_server.public_dns}
+          backend1:
+            ansible_host: ${aws_instance.backend_server_1.public_dns}
+          backend2:
+            ansible_host: ${aws_instance.backend_server_2.public_dns}
       db_servers:
         hosts:
           db:

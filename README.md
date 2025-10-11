@@ -1,24 +1,34 @@
 # Clarification
-## Section C
-1. **Deployment of containers on separate EC2 instances**
-- The Terraform configuration sets up 3 EC2 instances. Security Groups are configured to allow traffic on the required ports between instances.
-- Only the Frontend Service is publicly reachable.
+## Section D
+1. **Frontend and Backend service deployment across multiple instances**
+- At least 5 EC2 instances are deployed. 2 run Frontend containers, 2 run Backend containers, and 1 runs the Database container.
+- An Application Load Balancer is deployed that receives and load balances requests across the Frontend containers.
+- A second Application Load Balancer is deployed, which receives and load-balances requests across the Backend containers.
+- Requests to each service only go through their respective load balancer.
+- Security Groups are configured to allow the load balancers to reach their respective services. The Security Groups only request from the public internet to reach the Frontend Service Load Balancer.
 
-2. **GitHub Actions workflow to deploy infrastructure and application**
-- GitHub Actions workflow has been created, that automatically fully provisions our AWS infrastructure, and provisions the containers.
-- No hardcoding of personal AWS credentials.
+2. **S3 bucket remote backend**
+- Use an S3 bucket to store our Terraform state instead of keeping it locally.
+- Make sure the bucket is set up correctly and is easy to identify for this project.
+- Show that our Terraform project is configured to connect to the S3 bucket.
+- Confirm that the state file actually ends up in S3 and not just on our computer.
+- Provide a brief note or comment explaining that S3 is being used as the remote backend.
 
 ## Evidence
-- The Frontend, Backend, and Database containers are all deployed on separate EC2 instances.
-**Please refresh the status 50-100 times until all three EC2 instances show `2/2 checks passed`, as it takes time for the status to update**
+Frontend and Backend service are both deployed across multiple instances:
 
+a. Requests to the Frontend Service are load balanced by an Application Load Balancer.
 
 </br>
 
-- A Github Actions Workflow exists in the repo that fully automates the deployment process. It sets up all required AWS infrastructure, and runs the services on it.
+b. Requests to the Backend Service are load balanced by an Application Load Balancer.
 
-- **AWS Credentials must not be hardcoded or committed to the repo. If AWS Credentials have been committed to the repo, this section will receive a zero**
+</br>
 
-- **This workflow must only run on the `main` branch.**
+- S3 bucket remote backend is used for Terraform state.
+
+</br>
+
+- Check the EC2 instance of SectionD from the AWS console.
 
 </br>

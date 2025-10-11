@@ -5,6 +5,11 @@ terraform {
       version = "~> 4.0"
     }
   }
+  backend "s3" {
+    bucket = "posts-assignment2"
+    key    = "state/terraform.tfstate"
+    region = "us-east-1"
+  }
 }
 
 provider "aws" {
@@ -52,8 +57,8 @@ resource "aws_security_group" "frontend_security_group" {
 
   # HTTP inbound
   ingress {
-    from_port   = 80
-    to_port     = 80
+    from_port   = 8081
+    to_port     = 8081
     protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"]
   }
@@ -67,6 +72,15 @@ resource "aws_security_group" "frontend_security_group" {
   }
 }
 
+# Separate rule for HTTP outbound to Backend ALB
+resource "aws_security_group_rule" "frontend_to_backend_alb" {
+  type                     = "egress"
+  from_port                = 80
+  to_port                  = 80
+  protocol                 = "tcp"
+  security_group_id        = aws_security_group.frontend_security_group.id
+  source_security_group_id = aws_security_group.backend_alb_security_group.id
+}
 
 resource "aws_security_group" "backend_security_group" {
   name = "backend_security_group"
@@ -79,14 +93,6 @@ resource "aws_security_group" "backend_security_group" {
     cidr_blocks = ["0.0.0.0/0"] # allow SSH from any IP - adjust for production use
   }
 
-  # HTTP inbound from frontend
-  ingress {
-    from_port       = 8080
-    to_port         = 8080
-    protocol        = "tcp"
-    security_groups = [aws_security_group.frontend_security_group.id]
-  }
-
   # All outbound traffic
   egress {
     from_port   = 0
@@ -96,6 +102,39 @@ resource "aws_security_group" "backend_security_group" {
   }
 }
 
+# Separate rule for HTTP inbound from Backend ALB
+resource "aws_security_group_rule" "backend_alb_to_backend" {
+  type                     = "ingress"
+  from_port                = 8080
+  to_port                  = 8080
+  protocol                 = "tcp"
+  security_group_id        = aws_security_group.backend_security_group.id
+  source_security_group_id = aws_security_group.backend_alb_security_group.id
+}
+
+resource "aws_security_group" "backend_alb_security_group" {
+  name = "backend_alb_security_group"
+}
+
+# Separate rule for HTTP inbound from frontend servers (kept for reference)
+resource "aws_security_group_rule" "frontend_to_backend_alb_ingress" {
+  type                     = "ingress"
+  from_port                = 80
+  to_port                  = 80
+  protocol                 = "tcp"
+  security_group_id        = aws_security_group.backend_alb_security_group.id
+  source_security_group_id = aws_security_group.frontend_security_group.id
+}
+
+# Separate rule for HTTP outbound to backend servers
+resource "aws_security_group_rule" "backend_alb_to_backend_egress" {
+  type                     = "egress"
+  from_port                = 8080
+  to_port                  = 8080
+  protocol                 = "tcp"
+  security_group_id        = aws_security_group.backend_alb_security_group.id
+  source_security_group_id = aws_security_group.backend_security_group.id
+}
 
 resource "aws_security_group" "db_security_group" {
   name = "db_security_group"
@@ -123,4 +162,15 @@ resource "aws_security_group" "db_security_group" {
     protocol    = "-1"
     cidr_blocks = ["0.0.0.0/0"]
   }
+}
+
+# Allow VPC internal traffic to backend ALB
+resource "aws_security_group_rule" "vpc_to_backend_alb" {
+  type              = "ingress"
+  from_port         = 80
+  to_port           = 80
+  protocol          = "tcp"
+  security_group_id = aws_security_group.backend_alb_security_group.id
+  cidr_blocks       = ["172.31.0.0/16"]  # Default VPC CIDR
+  description       = "Allow VPC internal traffic to backend ALB"
 }

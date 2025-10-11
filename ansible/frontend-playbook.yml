@@ -1,3 +1,4 @@
+---
 - name: Configure frontend servers
   hosts: frontend_servers
   remote_user: ubuntu
@@ -5,6 +6,7 @@
   vars:
     ansible_ssh_extra_args: "-o StrictHostKeyChecking=accept-new -o ConnectTimeout=30" # automatically accept new ssh connections with timeout
     ansible_python_interpreter: /usr/bin/python3 # use python3
+
 
   tasks:
   # ensure apt is updated
@@ -70,13 +72,13 @@
 
   - name: Run Frontend container
     docker_container:
-      name: frontend
+      name: posts_frontend
       image: rmitdominichynes/sdo-2025:frontend
       state: started # ensure container is running
       restart_policy: always # container restarts if it stops
       published_ports:
-        - "80:8081"
+        - "8081:8081"
       env:
         PORT: "8081"
-        BACKEND_URL: "http://{{ backend_hostname }}:8080"
+        BACKEND_URL: "http://{{ backend_alb_dns }}"
       container_default_behavior: compatibility
