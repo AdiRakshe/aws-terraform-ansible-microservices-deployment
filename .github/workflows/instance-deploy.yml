@@ -9,6 +9,7 @@ on:
 jobs:
   bucket:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
@@ -162,4 +163,3 @@ jobs:
           backend_alb_dns=$(terraform output -raw backend_lb_dns)
           cd ..
           ansible-playbook ansible/frontend-playbook.yml -i infra/ansible-inventory.yml --private-key=infra/posts_Assignment2_key --extra-vars "backend_alb_dns=${backend_alb_dns}"
-
