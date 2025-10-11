@@ -6,3 +6,10 @@
 - A second Application Load Balancer is deployed, which receives and load-balances requests across the Backend containers.
 - Requests to each service only go through their respective load balancer.
 - Security Groups are configured to allow the load balancers to reach their respective services. The Security Groups only request from the public internet to reach the Frontend Service Load Balancer. 
+
+2. **S3 bucket remote backend**
+- use an S3 bucket to store our Terraform state instead of keeping it locally.
+- Make sure the bucket is set up correctly and is easy to identify for this project.
+- Show that our Terraform project is configured to connect to the S3 bucket.
+- Confirm that the state file actually ends up in S3 and not just on our computer.
+- Provide a brief note or comment explaining that S3 is being used as the remote backend.
