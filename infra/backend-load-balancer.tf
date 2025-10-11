@@ -18,3 +18,13 @@ resource "aws_lb_target_group_attachment"
   backend_server_1.id
   port             = 8080
 }
+
+# target group attachment for backend_server_2
+resource "aws_lb_target_group_attachment"
+"backend2_tg_attachment" {
+  target_group_arn = aws_lb_target_group.
+  backend_tg.arn
+  target_id        = aws_instance.
+  backend_server_2.id
+  port             = 8080
+}
