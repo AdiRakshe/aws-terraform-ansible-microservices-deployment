@@ -44,3 +44,25 @@ resource "aws_security_group" "frontend_alb_security_group" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 }
+
+# create target group
+resource "aws_lb_target_group" "posts_tg" {
+  name     = "posts-target-group"
+  port     = 8081
+  protocol = "HTTP"
+  vpc_id   = aws_default_vpc.default.id
+}
+
+# target group attachment for frontend_server_1
+resource "aws_lb_target_group_attachment" "frontend1_tg_attachment" {
+  target_group_arn = aws_lb_target_group.posts_tg.arn
+  target_id        = aws_instance.frontend_server_1.id
+  port             = 8081
+}
+
+# target group attachment for frontend_server_2
+resource "aws_lb_target_group_attachment" "frontend2_tg_attachment" {
+  target_group_arn = aws_lb_target_group.posts_tg.arn
+  target_id        = aws_instance.frontend_server_2.id
+  port             = 8081
+}
