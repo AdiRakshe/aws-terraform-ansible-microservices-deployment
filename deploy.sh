@@ -135,3 +135,10 @@ for host in $(grep 'ansible_host:' "${ansible_inventory_path}" | awk '{print $2}
     }
 done
 
+# run ansible playbook commands
+echo "Running Ansible db-playbook..."
+ansible-playbook "${db_playbook_path}" -i "${ansible_inventory_path}" --private-key="${ssh_key_path}"
+echo "Running Ansible backend-playbook..."
+ansible-playbook "${backend_playbook_path}" -i "${ansible_inventory_path}" --private-key="${ssh_key_path}" --extra-vars "db_hostname=${db_public_hostname}"
+echo "Running Ansible frontend-playbook..."
+ansible-playbook "${frontend_playbook_path}" -i "${ansible_inventory_path}" --private-key="${ssh_key_path}" --extra-vars "backend_alb_dns=${backend_alb_dns}"
