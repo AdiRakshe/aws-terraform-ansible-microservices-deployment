@@ -1,4 +1,4 @@
-resource "local_file" "ansible_inventory"
+resource "local_file" "ansible_inventory" {
     filename = "ansible-inventory.yml"
     content = <<-EOF
       frontend_servers:
@@ -17,3 +17,9 @@ resource "local_file" "ansible_inventory"
           backend2:
             ansible_host: ${aws_instance.
             backend_server_2.public_dns}
+      db_servers:
+        hosts:
+          db:
+            ansible_host: ${aws_instance>db_server.public_dns}
+    EOF
+}
