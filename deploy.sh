@@ -92,4 +92,33 @@ terraform apply --auto-approve
 
 printf "\nPlease wait approximately 300 seconds for EC2 instances to fully initialize...\n"
 
+# Get required Terraform outputs for Ansible playbooks
+db_public_hostname=$(terraform output -raw db_public_hostname)
+# check if the db public hostname is empty
+if [ -z "${db_public_hostname}" ]; then
+echo "Failed to get db instance public hostname from Terraform output"
+exit 1
+fi
+backend_alb_dns=$(terraform output -raw backend_lb_dns)
+# check if the backend ALB DNS is empty
+if [ -z "${backend_alb_dns}" ]; then
+echo "Failed to get backend ALB DNS from Terraform output"
+exit 1
+fi
+
+cd ..
+
+# Store the base directory path
+BASE_DIR="$PWD"
+db_playbook_path="${BASE_DIR}/ansible/db-playbook.yml"
+backend_playbook_path="${BASE_DIR}/ansible/backend-playbook.yml"
+frontend_playbook_path="${BASE_DIR}/ansible/frontend-playbook.yml"
+ansible_inventory_path="${BASE_DIR}/infra/ansible-inventory.yml"
+ssh_key_path="${BASE_DIR}/infra/posts_Assignment2_key"
+
+# Verify SSH key exists and has correct permissions
+if [ ! -f "${ssh_key_path}" ]; then
+    echo "Error: SSH key not found at ${ssh_key_path}"
+    exit 1
+fi
 
