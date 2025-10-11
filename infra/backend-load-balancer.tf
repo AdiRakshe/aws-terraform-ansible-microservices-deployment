@@ -1,8 +1,7 @@
 # Backend Load Balancer Configuration
 
-# crate target group for backend servers
-resource "aws_lb_target_group" "backend_tg"
-{
+# create target group for backend servers
+resource "aws_lb_target_group" "backend_tg" {
   name     = "backend-tg-8080"
   port     = 8080
   protocol = "HTTP"
@@ -10,21 +9,15 @@ resource "aws_lb_target_group" "backend_tg"
 }
 
 # target group attachment for backend_server_1
-resource "aws_lb_target_group_attachment"
-"backend1_tg_attachment" {
-  target_group_arn = aws_lb_target_group.
-  backend_tg.arn
-  target_id        = aws_instance.
-  backend_server_1.id
+resource "aws_lb_target_group_attachment" "backend1_tg_attachment" {
+  target_group_arn = aws_lb_target_group.backend_tg.arn
+  target_id        = aws_instance.backend_server_1.id
   port             = 8080
 }
 
 # target group attachment for backend_server_2
-resource "aws_lb_target_group_attachment"
-"backend2_tg_attachment" {
-  target_group_arn = aws_lb_target_group.
-  backend_tg.arn
-  target_id        = aws_instance.
-  backend_server_2.id
+resource "aws_lb_target_group_attachment" "backend2_tg_attachment" {
+  target_group_arn = aws_lb_target_group.backend_tg.arn
+  target_id        = aws_instance.backend_server_2.id
   port             = 8080
 }
