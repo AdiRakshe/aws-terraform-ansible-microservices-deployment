@@ -25,3 +25,22 @@ resource "aws_default_subnet" "default_az6" {
   availability_zone = "us-east-1f"
 }
 
+resource "aws_security_group" "frontend_alb_security_group" {
+  name = "frontend_alb_security_group"
+
+  # HTTP inbound
+  ingress {
+    from_port   = 80
+    to_port     = 80
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  # HTTP outbound (for health checks to frontend instances)
+  egress {
+    from_port   = 8081
+    to_port     = 8081
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+}
