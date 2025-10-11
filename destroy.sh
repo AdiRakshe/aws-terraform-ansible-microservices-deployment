@@ -16,3 +16,16 @@ if [ ! -d "infra" ] || [ ! -d "bucket" ]; then
     exit 1
 fi
 
+cd "${BASE_DIR}/infra"
+
+# Try to refresh state first
+echo "Refreshing Terraform state..."
+terraform init -reconfigure || true
+
+echo "Destroying main infrastructure..."
+terraform destroy --auto-approve -refresh=false || {
+    echo "First destroy attempt failed, retrying..."
+    # Try destroy again
+    terraform destroy --auto-approve -refresh=false
+}
+
