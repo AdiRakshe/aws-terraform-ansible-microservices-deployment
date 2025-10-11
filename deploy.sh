@@ -82,3 +82,14 @@ terraform apply --auto-approve
 
 cd ../infra
 
+# create the EC2 infrastructure (load balancer requires some patience to be made)
+echo "Initialising Terraform..."
+terraform init -reconfigure
+echo "Validating Terraform configuration..."
+terraform validate
+echo "Applying Terraform configuration..."
+terraform apply --auto-approve
+
+printf "\nPlease wait approximately 300 seconds for EC2 instances to fully initialize...\n"
+
+
