@@ -66,3 +66,15 @@ resource "aws_lb_target_group_attachment" "frontend2_tg_attachment" {
   target_id        = aws_instance.frontend_server_2.id
   port             = 8081
 }
+
+# listener
+resource "aws_lb_listener" "my_alb_listener" {
+  load_balancer_arn = aws_lb.posts_alb.arn
+  port              = "80"
+  protocol          = "HTTP"
+
+  default_action {
+    type             = "forward"
+    target_group_arn = aws_lb_target_group.posts_tg.arn
+  }
+}
