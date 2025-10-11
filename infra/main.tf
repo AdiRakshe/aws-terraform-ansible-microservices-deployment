@@ -126,3 +126,40 @@ resource "aws_security_group_rule" "frontend_to_backend_alb_ingress" {
   source_security_group_id = aws_security_group.frontend_security_group.id
 }
 
+# Separate rule for HTTP outbound to backend servers
+resource "aws_security_group_rule" "backend_alb_to_backend_egress" {
+  type                     = "egress"
+  from_port                = 8080
+  to_port                  = 8080
+  protocol                 = "tcp"
+  security_group_id        = aws_security_group.backend_alb_security_group.id
+  source_security_group_id = aws_security_group.backend_security_group.id
+}
+
+resource "aws_security_group" "db_security_group" {
+  name = "db_security_group"
+
+  # PostgreSQL inbound
+  ingress {
+    from_port   = 5432
+    to_port     = 5432
+    protocol    = "tcp"
+    security_groups = [aws_security_group.backend_security_group.id] # secure port 5432 with the instances that belong to backend_security_group
+  }
+
+  # SSH inbound
+  ingress {
+    from_port   = 22
+    to_port     = 22
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"] # allow SSH from any IP - adjust for production use
+  }
+
+  # All outbound traffic
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+}
