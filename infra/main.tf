@@ -102,3 +102,27 @@ resource "aws_security_group" "backend_security_group" {
   }
 }
 
+# Separate rule for HTTP inbound from Backend ALB
+resource "aws_security_group_rule" "backend_alb_to_backend" {
+  type                     = "ingress"
+  from_port                = 8080
+  to_port                  = 8080
+  protocol                 = "tcp"
+  security_group_id        = aws_security_group.backend_security_group.id
+  source_security_group_id = aws_security_group.backend_alb_security_group.id
+}
+
+resource "aws_security_group" "backend_alb_security_group" {
+  name = "backend_alb_security_group"
+}
+
+# Separate rule for HTTP inbound from frontend servers (kept for reference)
+resource "aws_security_group_rule" "frontend_to_backend_alb_ingress" {
+  type                     = "ingress"
+  from_port                = 80
+  to_port                  = 80
+  protocol                 = "tcp"
+  security_group_id        = aws_security_group.backend_alb_security_group.id
+  source_security_group_id = aws_security_group.frontend_security_group.id
+}
+
