@@ -78,3 +78,11 @@ if [ "$DELETE_MARKERS" != "[]" ] && [ -n "$DELETE_MARKERS" ]; then
     done
 fi
 
+# Now destroy with terraform
+terraform destroy --auto-approve || {
+    echo "Terraform destroy failed, cleaning up S3 bucket manually..."
+    # Manually delete the S3 bucket
+    aws s3api delete-bucket --bucket $BUCKET_NAME --region us-east-1 2>/dev/null || true
+}
+
+echo "Infrastructure destruction complete!"
