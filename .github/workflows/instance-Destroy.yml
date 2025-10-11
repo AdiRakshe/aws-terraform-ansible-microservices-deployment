@@ -41,4 +41,34 @@ jobs:
           cd infra/
           terraform destroy --auto-approve -refresh=false
 
-          
+      - name: Empty the S3 bucket
+        run: |
+          BUCKET_NAME="posts-assignment2"
+
+          # Remove all object versions
+          versions=$(aws s3api list-object-versions --bucket $BUCKET_NAME --query 'Versions[].[Key,VersionId]' --output text 2>/dev/null || echo "")
+          if [ -n "$versions" ] && [ "$versions" != "None" ]; then
+            echo "$versions" | while read -r key version_id; do
+              if [ -n "$key" ] && [ -n "$version_id" ] && [ "$key" != "None" ]; then
+                aws s3api delete-object --bucket $BUCKET_NAME --key "$key" --version-id "$version_id" 2>/dev/null || true
+              fi
+            done
+          fi
+
+          # Remove all delete markers
+          delete_markers=$(aws s3api list-object-versions --bucket $BUCKET_NAME --query 'DeleteMarkers[].[Key,VersionId]' --output text 2>/dev/null || echo "")
+          if [ -n "$delete_markers" ] && [ "$delete_markers" != "None" ]; then
+            echo "$delete_markers" | while read -r key version_id; do
+              if [ -n "$key" ] && [ -n "$version_id" ] && [ "$key" != "None" ]; then
+                aws s3api delete-object --bucket $BUCKET_NAME --key "$key" --version-id "$version_id" 2>/dev/null || true
+              fi
+            done
+          fi
+
+          # Remove remaining objects
+          aws s3 rm s3://$BUCKET_NAME --recursive 2>/dev/null || true
+
+      - name: Delete the S3 bucket
+        run: |
+          BUCKET_NAME="posts-assignment2"
+          aws s3api delete-bucket --bucket $BUCKET_NAME --region us-east-1
