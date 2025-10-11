@@ -122,3 +122,16 @@ if [ ! -f "${ssh_key_path}" ]; then
     exit 1
 fi
 
+# Set proper permissions for SSH key
+chmod 600 "${ssh_key_path}"
+
+# Test SSH connectivity before running Ansible
+echo "Testing SSH connectivity to instances..."
+for host in $(grep 'ansible_host:' "${ansible_inventory_path}" | awk '{print $2}' | head -2); do
+    echo "Testing connection to ${host}..."
+    ssh -i "${ssh_key_path}" -o StrictHostKeyChecking=no -o ConnectTimeout=10 ubuntu@"${host}" 'echo "Connection successful"' || {
+        echo "Failed to connect to ${host}. Waiting 30 more seconds..."
+        sleep 30
+    }
+done
+
