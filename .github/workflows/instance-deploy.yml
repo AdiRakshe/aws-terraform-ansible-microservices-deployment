@@ -77,3 +77,15 @@ jobs:
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
           aws-region: us-east-1
+
+      - name: Save SSH Private Key
+        run: |
+          echo "${{ secrets.POSTS_SSH_PRIVATE_KEY }}" > infra/posts_Assignment2_key
+          chmod 600 infra/posts_Assignment2_key
+
+      - name: Save SSH Public Key
+        run: |
+          echo "${{ secrets.POSTS_SSH_PUBLIC_KEY }}" > infra/posts_Assignment2_key.pub
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
