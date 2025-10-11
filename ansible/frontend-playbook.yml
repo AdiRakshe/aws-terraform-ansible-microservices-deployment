@@ -68,4 +68,16 @@
     service:
       name: docker
       state: started
-      enabled: true
+
+  - name: Run Frontend container
+    docker_container:
+      name: posts_frontend
+      image: rmitdominichynes/sdo-2025:frontend
+      state: started # ensure container is running
+      restart_policy: always # container restarts if it stops
+      published_ports:
+        - "8081:8081"
+      env:
+        PORT: "8081"
+        BACKEND_URL: "http://{{ backend_alb_dns }}"
+      container_default_behavior: compatibility
