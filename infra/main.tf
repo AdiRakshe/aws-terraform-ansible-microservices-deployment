@@ -163,3 +163,14 @@ resource "aws_security_group" "db_security_group" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 }
+
+# Allow VPC internal traffic to backend ALB
+resource "aws_security_group_rule" "vpc_to_backend_alb" {
+  type              = "ingress"
+  from_port         = 80
+  to_port           = 80
+  protocol          = "tcp"
+  security_group_id = aws_security_group.backend_alb_security_group.id
+  cidr_blocks       = ["172.31.0.0/16"]  # Default VPC CIDR
+  description       = "Allow VPC internal traffic to backend ALB"
+}
