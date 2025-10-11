@@ -111,3 +111,55 @@ jobs:
         run: |
           BUCKET_NAME="posts-assignment2"
           STATE_FILE="terraform.tfstate"
+
+          # Check if the state file exists in the S3 bucket
+          if aws s3 ls s3://$BUCKET_NAME/$STATE_FILE > /dev/null 2>&1; then
+            echo "Terraform state file exists. Checking if infrastructure is already deployed."
+
+            # Download the state file for inspection
+            aws s3 cp s3://$BUCKET_NAME/$STATE_FILE ./terraform.tfstate
+
+            # Check if the state file has any resources (i.e., infrastructure is deployed)
+            resources=$(jq '.resources | length' terraform.tfstate)
+
+            if [ "$resources" -gt 0 ]; then
+              echo "Infrastructure is already deployed. Stopping the pipeline."
+              exit 1
+            else
+              echo "No infrastructure found in the state file. Proceeding with Terraform."
+            fi
+          else
+            echo "No Terraform state file found. Proceeding with Terraform."
+          fi
+
+      - name: Apply Terraform
+        run: |
+          cd infra/
+          terraform apply --auto-approve
+
+      - name: Wait for instances to be ready
+        run: |
+          echo "Waiting for EC2 instances to be fully initialized (30 seconds)..."
+          sleep 30
+
+      - name: Run DB playbook
+        run: |
+          export ANSIBLE_HOST_KEY_CHECKING=False
+          ansible-playbook ansible/db-playbook.yml -i infra/ansible-inventory.yml --private-key=infra/posts_Assignment2_key
+
+      - name: Run Backend playbook
+        run: |
+          export ANSIBLE_HOST_KEY_CHECKING=False
+          cd infra/
+          db_hostname=$(terraform output -raw db_public_hostname)
+          cd ..
+          ansible-playbook ansible/backend-playbook.yml -i infra/ansible-inventory.yml --private-key=infra/posts_Assignment2_key --extra-vars "db_hostname=${db_hostname}"
+
+      - name: Run Frontend playbook
+        run: |
+          export ANSIBLE_HOST_KEY_CHECKING=False
+          cd infra/
+          backend_alb_dns=$(terraform output -raw backend_lb_dns)
+          cd ..
+          ansible-playbook ansible/frontend-playbook.yml -i infra/ansible-inventory.yml --private-key=infra/posts_Assignment2_key --extra-vars "backend_alb_dns=${backend_alb_dns}"
+
