@@ -59,3 +59,22 @@ if [ "$VERSIONS" != "[]" ] && [ -n "$VERSIONS" ]; then
     done
 fi
 
+# Also delete any delete markers
+DELETE_MARKERS=$(aws s3api list-object-versions \
+    --bucket $BUCKET_NAME \
+    --query 'DeleteMarkers[].{Key:Key,VersionId:VersionId}' \
+    --output json 2>/dev/null || echo "[]")
+
+if [ "$DELETE_MARKERS" != "[]" ] && [ -n "$DELETE_MARKERS" ]; then
+    echo "$DELETE_MARKERS" | jq -c '.[]' | while read -r item; do
+        KEY=$(echo "$item" | jq -r '.Key')
+        VERSION=$(echo "$item" | jq -r '.VersionId')
+        if [ -n "$KEY" ] && [ -n "$VERSION" ]; then
+            aws s3api delete-object \
+                --bucket $BUCKET_NAME \
+                --key "$KEY" \
+                --version-id "$VERSION" 2>/dev/null || true
+        fi
+    done
+fi
+
