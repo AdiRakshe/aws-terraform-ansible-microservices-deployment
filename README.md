@@ -25,4 +25,10 @@ b. Requests to the Backend Service are load balanced by an Application Load Bala
 
 </br>
 
-- S3 
+- S3 bucket remote backend is used for Terraform state.
+
+</br>
+
+- Check the EC2 instance of SectionD from the AWS console.
+
+</br>
