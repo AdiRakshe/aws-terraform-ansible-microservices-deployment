@@ -92,6 +92,8 @@ terraform apply --auto-approve
 
 printf "\nPlease wait approximately 300 seconds for EC2 instances to fully initialize...\n"
 
+
+
 # Get required Terraform outputs for Ansible playbooks
 db_public_hostname=$(terraform output -raw db_public_hostname)
 # check if the db public hostname is empty
