@@ -42,9 +42,15 @@ resource "aws_lb" "backend_alb" {
   security_groups    = [aws_security_group.backend_alb_security_group.id]
   subnets            = [aws_default_subnet.default_az1.id, aws_default_subnet.default_az2.id, aws_default_subnet.default_az3.id, aws_default_subnet.default_az4.id, aws_default_subnet.default_az5.id, aws_default_subnet.default_az6.id]
 
-# sends logs to the s3 bucket
+
+  # sends logs to the s3 bucket
   access_logs {
     enabled  = true
     bucket  = "posts-assignment2"
     prefix  = "backend-alb"
   }
+
+  tags = {
+    Name = "Backend_ALB"
+  }
+}
