@@ -69,3 +69,17 @@
       name: docker
       state: started
       enabled: true
+      
+  - name: Run DB container
+    docker_container:
+      name: posts_db
+      image: rmitdominichynes/sdo-2025:db
+      state: started # ensure container is running
+      restart_policy: always # container restarts if it stops
+      published_ports:
+        - "5432:5432"
+      env:
+        POSTGRES_PASSWORD: secret-foo-password
+        POSTGRES_USER: foo-user
+        POSTGRES_DB: posts
+      container_default_behavior: compatibility
