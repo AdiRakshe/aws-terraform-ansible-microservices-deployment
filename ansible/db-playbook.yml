@@ -69,7 +69,7 @@
       name: docker
       state: started
       enabled: true
-      
+
   - name: Run DB container
     docker_container:
       name: posts_db

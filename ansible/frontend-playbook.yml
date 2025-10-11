@@ -15,7 +15,7 @@
       update_cache: yes
       cache_valid_time: 3600
 
-# ensure python3 is installed
+  # ensure python3 is installed
   - name: Install python3
     apt:
       name: python3
@@ -42,7 +42,7 @@
       state: latest
       update_cache: true
 
-# ensure python docker module is installed
+  # ensure python docker module is installed
   - name: Install Docker python module
     pip:
       name: docker
@@ -68,6 +68,7 @@
     service:
       name: docker
       state: started
+      enabled: true
 
   - name: Run Frontend container
     docker_container:
