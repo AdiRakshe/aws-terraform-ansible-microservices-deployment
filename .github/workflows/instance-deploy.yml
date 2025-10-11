@@ -30,3 +30,36 @@ jobs:
         run: |
           echo "${{ secrets.POSTS_SSH_PUBLIC_KEY }}" > infra/posts_Assignment2_key.pub
 
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Initialise Terraform
+        run: |
+          cd bucket/
+          terraform init
+
+      - name: Validate Terraform
+        run: |
+          cd bucket/
+          terraform validate
+
+      - name: Check if S3 bucket exists
+        id: check_s3
+        run: |
+          BUCKET_NAME="posts-assignment2"
+
+          if aws s3 ls "s3://$BUCKET_NAME" > /dev/null 2>&1; then
+            echo "S3 bucket $BUCKET_NAME already exists. Skipping creation."
+            echo "s3_bucket_exists=true" >> $GITHUB_OUTPUT
+          else
+            echo "S3 bucket $BUCKET_NAME does not exist. Will create it."
+            echo "s3_bucket_exists=false" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Apply Terraform
+        if: steps.check_s3.outputs.s3_bucket_exists == 'false'
+        run: |
+          cd bucket/
+          terraform apply --auto-approve
+
+      
