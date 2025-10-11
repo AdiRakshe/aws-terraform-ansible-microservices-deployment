@@ -52,3 +52,33 @@ cat <<EOL > ~/.aws/config
 [default]
 region=$AWS_DEFAULT_REGION
 EOL
+
+# get the identity of the user who is logged in
+echo "Testing AWS credentials"
+aws sts get-caller-identity
+echo
+
+
+path_to_ssh_key="$PWD/infra/posts_Assignment2_key"
+# Only generate SSH key if it doesn't exist
+if [ ! -f "${path_to_ssh_key}" ]; then
+    echo "Generating new SSH key..."
+    ssh-keygen -t ed25519 -f "${path_to_ssh_key}" -N ""
+else
+    echo "Using existing SSH key at ${path_to_ssh_key}"
+fi
+# set secure permissions for SSH private key
+chmod 600 "${path_to_ssh_key}"
+
+cd bucket
+
+# create the S3 bucket infrastructure
+echo "Initialising Terraform..."
+terraform init -reconfigure
+echo "Validating Terraform configuration..."
+terraform validate
+echo "Applying Terraform configuration..."
+terraform apply --auto-approve
+
+cd ../infra
+
