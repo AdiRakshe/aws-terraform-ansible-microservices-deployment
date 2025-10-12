@@ -21,14 +21,41 @@ a. Requests to the Frontend Service are load balanced by an Application Load Bal
 
 </br>
 
+<image src="./image/SectionD-frontend-alb.png">
+
+</br>
+<image src="./image/SectionD-frontend ALB-public.png">
+
+</br>
+
 b. Requests to the Backend Service are load balanced by an Application Load Balancer.
 
 </br>
 
+<image src="./image/SectionD-backend-alb.png">
+
+</br>
+
+<image src="./image/SectionD-LB.png">
+
 - S3 bucket remote backend is used for Terraform state.
+
+</br>
+
+<image src="./image/SectionD-S3.png">
+
+</br>
+
+<image src="./image/SectionD-S3-state.png">
+
+</br>
+
+<image src="./image/SectionD-S3-state file.png">
 
 </br>
 
 - Check the EC2 instance of SectionD from the AWS console.
 
 </br>
+
+<image src="./image/SectionD-instances.png">
