@@ -86,3 +86,5 @@ terraform destroy --auto-approve || {
 }
 
 echo "Infrastructure destruction complete!"
+
+
