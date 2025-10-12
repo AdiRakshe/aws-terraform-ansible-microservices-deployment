@@ -19,8 +19,6 @@ Frontend and Backend service are both deployed across multiple instances:
 
 a. Requests to the Frontend Service are load balanced by an Application Load Balancer.
 
-</br>
-
 <image src="./image/SectionD-frontend-alb.png">
 
 </br>
@@ -30,8 +28,6 @@ a. Requests to the Frontend Service are load balanced by an Application Load Bal
 
 b. Requests to the Backend Service are load balanced by an Application Load Balancer.
 
-</br>
-
 <image src="./image/SectionD-backend-alb.png">
 
 </br>
@@ -39,8 +35,6 @@ b. Requests to the Backend Service are load balanced by an Application Load Bala
 <image src="./image/SectionD-LB.png">
 
 - S3 bucket remote backend is used for Terraform state.
-
-</br>
 
 <image src="./image/SectionD-S3.png">
 
@@ -55,7 +49,5 @@ b. Requests to the Backend Service are load balanced by an Application Load Bala
 </br>
 
 - Check the EC2 instance of SectionD from the AWS console.
-
-</br>
 
 <image src="./image/SectionD-instances.png">
