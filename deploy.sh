@@ -129,13 +129,17 @@ chmod 600 "${ssh_key_path}"
 
 # Test SSH connectivity before running Ansible
 echo "Testing SSH connectivity to instances..."
-for host in $(grep 'ansible_host:' "${ansible_inventory_path}" | awk '{print $2}' | head -2); do
-    echo "Testing connection to ${host}..."
-    ssh -i "${ssh_key_path}" -o StrictHostKeyChecking=no -o ConnectTimeout=10 ubuntu@"${host}" 'echo "Connection successful"' || {
-        echo "Failed to connect to ${host}. Waiting 30 more seconds..."
-        sleep 30
-    }
-done
+while IFS= read -r host; do
+    # Skip empty lines and trim whitespace
+    host=$(echo "${host}" | tr -d '\r\n' | xargs)
+    if [ -n "${host}" ]; then
+        echo "Testing connection to ${host}..."
+        ssh -i "${ssh_key_path}" -o StrictHostKeyChecking=no -o ConnectTimeout=10 ubuntu@"${host}" 'echo "Connection successful"' || {
+            echo "Failed to connect to ${host}. Waiting 30 more seconds..."
+            sleep 30
+        }
+    fi
+done < <(grep 'ansible_host:' "${ansible_inventory_path}" | awk '{print $2}' | head -5)
 
 # run ansible playbook commands
 echo "Running Ansible db-playbook..."
