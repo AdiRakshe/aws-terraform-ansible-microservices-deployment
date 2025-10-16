@@ -55,14 +55,6 @@ resource "aws_security_group" "frontend_security_group" {
     cidr_blocks = ["0.0.0.0/0"] # allow SSH from any IP - adjust for production use
   }
 
-  # HTTP inbound
-  ingress {
-    from_port   = 8081
-    to_port     = 8081
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
   # All outbound traffic
   egress {
     from_port   = 0
@@ -70,6 +62,16 @@ resource "aws_security_group" "frontend_security_group" {
     protocol    = "-1"
     cidr_blocks = ["0.0.0.0/0"]
   }
+}
+
+# Separate rule for HTTP inbound from Frontend ALB
+resource "aws_security_group_rule" "frontend_alb_to_frontend" {
+  type                     = "ingress"
+  from_port                = 8081
+  to_port                  = 8081
+  protocol                 = "tcp"
+  security_group_id        = aws_security_group.frontend_security_group.id
+  source_security_group_id = aws_security_group.frontend_alb_security_group.id
 }
 
 # Separate rule for HTTP outbound to Backend ALB
