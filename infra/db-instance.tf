@@ -7,6 +7,6 @@ resource "aws_instance" "db_server" {
     security_groups = [aws_security_group.db_security_group.name]
 
     tags = {
-      Name = "Posts_DB_Server"
+      Name = "db-server"
     }
 }
