@@ -1,13 +1,21 @@
-output "frontend_public_hostnames" {
-  value = [aws_instance.frontend_server_1.public_dns, aws_instance.frontend_server_2.public_dns] # output the hostnames of the frontend ec2 instances
+output "frontend1_public_hostname" {
+  value = aws_instance.frontend_server_1.public_dns
+}
+
+output "frontend2_public_hostname" {
+  value = aws_instance.frontend_server_2.public_dns
 }
 
 output "frontend_lb_dns" {
   value = aws_lb.posts_alb.dns_name # output the DNS name of the frontend load balancer
 }
 
-output "backend_public_hostnames" {
-  value = [aws_instance.backend_server_1.public_dns, aws_instance.backend_server_2.public_dns] # output the hostnames of the backend ec2 instances
+output "backend1_public_hostname" {
+  value = aws_instance.backend_server_1.public_dns
+}
+
+output "backend2_public_hostname" {
+  value = aws_instance.backend_server_2.public_dns
 }
 
 output "db_public_hostname" {

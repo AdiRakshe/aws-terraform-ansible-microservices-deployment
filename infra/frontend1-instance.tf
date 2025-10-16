@@ -7,6 +7,6 @@ resource "aws_instance" "frontend_server_1" {
     security_groups = [aws_security_group.frontend_security_group.name]
 
     tags = {
-      Name = "Posts_Frontend_Server_1"
+      Name = "frontend-server-1"
     }
 }
