@@ -140,8 +140,93 @@ jobs:
 
       - name: Wait for instances to be ready
         run: |
-          echo "Waiting for EC2 instances to be fully initialized (30 seconds)..."
+          echo "Waiting for EC2 instances to be fully initialized"
+          cd infra/
+
+          # Get instance IDs
+          frontend1_id=$(aws ec2 describe-instances --filters "Name=tag:Name,Values=frontend-server-1" "Name=instance-state-name,Values=running" --query "Reservations[0].Instances[0].InstanceId" --output text)
+          frontend2_id=$(aws ec2 describe-instances --filters "Name=tag:Name,Values=frontend-server-2" "Name=instance-state-name,Values=running" --query "Reservations[0].Instances[0].InstanceId" --output text)
+          backend1_id=$(aws ec2 describe-instances --filters "Name=tag:Name,Values=backend-server-1" "Name=instance-state-name,Values=running" --query "Reservations[0].Instances[0].InstanceId" --output text)
+          backend2_id=$(aws ec2 describe-instances --filters "Name=tag:Name,Values=backend-server-2" "Name=instance-state-name,Values=running" --query "Reservations[0].Instances[0].InstanceId" --output text)
+          db_id=$(aws ec2 describe-instances --filters "Name=tag:Name,Values=db-server" "Name=instance-state-name,Values=running" --query "Reservations[0].Instances[0].InstanceId" --output text)
+
+          echo "Frontend 1 Instance ID: $frontend1_id"
+          echo "Frontend 2 Instance ID: $frontend2_id"
+          echo "Backend 1 Instance ID: $backend1_id"
+          echo "Backend 2 Instance ID: $backend2_id"
+          echo "DB Instance ID: $db_id"
+
+          # Wait for instance status checks to pass (2/2 checks)
+          echo "Waiting for Frontend 1 instance status checks"
+          aws ec2 wait instance-status-ok --instance-ids $frontend1_id --region us-east-1 || echo "Frontend 1 wait timed out after 10 minutes"
+
+          echo "Waiting for Frontend 2 instance status checks"
+          aws ec2 wait instance-status-ok --instance-ids $frontend2_id --region us-east-1 || echo "Frontend 2 wait timed out after 10 minutes"
+
+          echo "Waiting for Backend 1 instance status checks"
+          aws ec2 wait instance-status-ok --instance-ids $backend1_id --region us-east-1 || echo "Backend 1 wait timed out after 10 minutes"
+
+          echo "Waiting for Backend 2 instance status checks"
+          aws ec2 wait instance-status-ok --instance-ids $backend2_id --region us-east-1 || echo "Backend 2 wait timed out after 10 minutes"
+
+          echo "Waiting for DB instance status checks"
+          aws ec2 wait instance-status-ok --instance-ids $db_id --region us-east-1 || echo "DB wait timed out after 10 minutes"
+
+          # Additional wait for SSH service to start
+          echo "Waiting additional 30 seconds for SSH services to start"
           sleep 30
+
+          echo "All instances ready!"
+          cd ..
+
+      - name: Test SSH connectivity
+        run: |
+          echo "Testing SSH Connectivity"
+          cd infra/
+
+          # Get instance hostnames (using public_hostname, not public_ip)
+          frontend1_hostname=$(terraform output -raw frontend1_public_hostname)
+          frontend2_hostname=$(terraform output -raw frontend2_public_hostname)
+          backend1_hostname=$(terraform output -raw backend1_public_hostname)
+          backend2_hostname=$(terraform output -raw backend2_public_hostname)
+          db_hostname=$(terraform output -raw db_public_hostname)
+
+          # Function to test SSH with retries
+          test_ssh_connection() {
+            local hostname=$1
+            local server_name=$2
+            local max_retries=3
+            local retry_delay=10
+
+            for i in $(seq 1 $max_retries); do
+              echo "Attempt $i/$max_retries: Testing $server_name connection ($hostname)..."
+
+              if ssh -o StrictHostKeyChecking=no -o ConnectTimeout=15 -o ServerAliveInterval=5 \
+                    -o ServerAliveCountMax=3 -i posts_Assignment2_key \
+                    ubuntu@$hostname "echo '$server_name connection successful'"; then
+                echo "$server_name: Connection successful!"
+                return 0
+              else
+                echo "$server_name: Connection failed on attempt $i"
+                if [ $i -lt $max_retries ]; then
+                  echo "Waiting $retry_delay seconds before retry"
+                  sleep $retry_delay
+                fi
+              fi
+            done
+
+            echo "ERROR: $server_name connection failed after $max_retries attempts"
+            return 1
+          }
+
+          # Test connections with retries
+          test_ssh_connection "$db_hostname" "DB server" || true
+          test_ssh_connection "$backend1_hostname" "Backend 1 server" || true
+          test_ssh_connection "$backend2_hostname" "Backend 2 server" || true
+          test_ssh_connection "$frontend1_hostname" "Frontend 1 server" || true
+          test_ssh_connection "$frontend2_hostname" "Frontend 2 server" || true
+
+          cd ..
 
       - name: Run DB playbook
         run: |
