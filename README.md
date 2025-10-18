@@ -20,3 +20,10 @@ The script asks for the user's AWS credentials, creates an SSH key pair, sets up
 
 </br>
 
+### Explanation of the Architecture
+
+1. **Shell Script (Deploy.sh)**
+    - A bash script that automated the necessary steps to deploy the Posts App on AWS
+    - Handles AWS credentials configuration
+    - Generates SSH key pairs automatically
+    - Orchestrates Terraform and Ansible execution
