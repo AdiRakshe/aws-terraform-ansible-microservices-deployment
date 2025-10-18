@@ -23,7 +23,7 @@ The script asks for the user's AWS credentials, creates an SSH key pair, sets up
 ### Explanation of the Architecture
 
 1. **Shell Script (Deploy.sh)**
-    - A bash script that automated the necessary steps to deploy the Posts App on AWS
+    - A bash script that automated the necessary steps to deploy the Posts Application on AWS
     - Handles AWS credentials configuration
     - Generates SSH key pairs automatically
     - Orchestrates Terraform and Ansible execution
@@ -121,12 +121,19 @@ or
 
 3. Click the `New repository secret button`.
 
-4. 
+4. Add the AWS credentials as secrets. We'll need to create secrets for:
+- `AWS_ACCESS_KEY_ID`
+- `AWS_SECRET_ACCESS_KEY`
+- `AWS_SESSION_TOKEN`
+- `POSTS_SSH_PRIVATE_KEY`
+- `POSTS_SSH_PUBLIC_KEY`
 
+Note: `POSTS_SSH_PRIVATE_KEY` and `POSTS_SSH_PUBLIC_KEY`,
+copy and set the file contents of **"posts_Assignment2_key"** and **"posts_Assignment2_key.pub"**, which are generated in the `infra folder` when you execute `Deploy.sh`.
 
+5. The workflow is configured to run automatically on a push to the `main branch`.
 
-
-
+6. We can monitor the progress on the `Actions` tab. A green checkmark indicates a successful run.
 
 
 
