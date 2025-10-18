@@ -8,3 +8,5 @@
 The purpose of the solution is to deploy the web application called Posts App. The application is made up of multiple Docker containers spanning the frontend, backend, and database, which are distributed across 5 EC2 instances with load balancing. The web interface is the frontend, the backend responds to API requests, and the database is responsible for the application data.
 
 The solution is implemented on AWS with the use of Terraform and Ansible, and is launched through a single command in the script (Deploy.sh), which takes care of the deployment automation.
+
+The script asks for the user's AWS credentials, creates an SSH key pair, sets up the infrastructure with Terraform, sets up and configures all infrastructure with Ansible, and configures all infrastructure with Ansible, and deploys the application and data containers.
