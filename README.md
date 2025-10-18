@@ -149,8 +149,11 @@ copy and set the file contents of **"posts_Assignment2_key"** and **"posts_Assig
 
 ### Evidence of deploy and destroy with GitHub Actions
 
+<img src="./image/Main-GitHub Action DEPLOY.jpeg">
+
 </br>
 
+<img src="./image/Main-GitHub Action destroy.jpeg">
 
 </br>
 
