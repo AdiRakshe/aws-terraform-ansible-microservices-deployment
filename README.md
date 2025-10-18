@@ -63,6 +63,57 @@ The script asks for the user's AWS credentials, creates an SSH key pair, sets up
 
 </br>
 
+## Steps to deploy the Posts Application
+
+1. Clone the repository.
+- SSH
+```
+git@github.com:rmit-computing-technologies/assignment-2-s3973143_s3492003.git
+```
+or 
+- HTTPS
+```
+https://github.com/rmit-computing-technologies/assignment-2-s3973143_s3492003.git
+```
+
+2. We are a student suing AWS Learning Academy, In AWS Canvas, start the AWS Learner Lab environment.
+
+3. Click on "AWS Details" in the AWS Lab, then press the "Show button" in AWS CLI. Copy and paste the values of:
+- `aws_access_key_id`
+- `aws_secret_access_key`
+- `aws_session_token`
+into the "credentials" file inside the ".aws" folder.
+
+4. Run the deployment script.
+- Mac User
+```
+bash Deploy.sh
+```
+or
+```
+./Deploy.sh
+```
+
+- Windows User
+```
+./Deploy.sh
+```
+
+5. Enter your AWS credentials by following the instructions.
+
+6. Wait for the script to complete. (Note:`posts_Assignment2_key` and `posts_Assignment2_key.pub` are generated in the `infra folder` when you execute **"Deploy.sh"**.)
+
+7. On the AWS EC2 console, select `Load Balancers` from the left navigation menu.
+
+8. **It takes time for the `Target Groups` and `Targets` in the `Backend-ALB` and `Frontend-ALB` resource maps to show a healthy status (a green check mark), please press the refresh button and continue doing so until the healthy status is displayed with a green check mark.**
+
+9. Copy the DNS name of `frontend-alb` and paste it into the address bar of your web browser to access the Posts Application website.
+
+10. **Optional** - To delete the AWS services, just run the "DESTORY.sh" script, and everything will be cleaned up.
+
+
+
+
 ## Clarification of the feature branch for Section A-D
 - We are completing the development portion of the respective verification/confirmation items on each `feature/SectionA-D` branch.
 
