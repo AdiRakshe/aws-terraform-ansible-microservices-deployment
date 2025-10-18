@@ -27,3 +27,11 @@ The script asks for the user's AWS credentials, creates an SSH key pair, sets up
     - Handles AWS credentials configuration
     - Generates SSH key pairs automatically
     - Orchestrates Terraform and Ansible execution
+
+2. **Infrastructure Provisioning (Terraform)**
+    - **EC2 Instances**: 5 instances total (2 frontend, 2 backend, 1 database)
+    - **Security Groups**:
+        - SSH port (22) open to any IP address (0.0.0.0/0) Note:This is for educational purposes, it is set to any IP address.
+        - HTTP port (80) open to public for frontend ALB
+        - Port 8080 for backend services
+        - Port 5432 for PostgreSQL database
