@@ -35,3 +35,6 @@ The script asks for the user's AWS credentials, creates an SSH key pair, sets up
         - HTTP port (80) open to public for frontend ALB
         - Port 8080 for backend services
         - Port 5432 for PostgreSQL database
+    - **Load Balancers**: 2 Application Load Balancers for frontend and backend
+    - **S3 Bucket**: Remote state management
+
