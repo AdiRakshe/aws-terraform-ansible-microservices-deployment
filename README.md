@@ -137,7 +137,15 @@ copy and set the file contents of **"posts_Assignment2_key"** and **"posts_Assig
 
 4. Click the green Run workflow button to start the destroy process.
 
+**If we want to deploy the multi-instance next time, Please follow these steps:**
 
+1. Go to the Actions page and click "Posts Application CD Pipeline" in the left-hand navigation tab.
+
+2. Click the `Run workflow button`, which is next to the blue text that reads: "This workflow has a workflow_dispatch event trigger."
+
+3. Select `use workflow from Branch: main`
+
+4. Click the green `Run workflow` button to start the deployment process.
 
 ## Clarification of the feature branch for Section A-D
 - We are completing the development portion of the respective verification/confirmation items on each `feature/SectionA-D` branch.
