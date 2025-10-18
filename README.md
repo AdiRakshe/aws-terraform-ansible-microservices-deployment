@@ -159,7 +159,7 @@ copy and set the file contents of **"posts_Assignment2_key"** and **"posts_Assig
 
 ### Confirming the application is working correctly
 <!--Copying and Opening the Frontend-ALB DNS Name to Access Posts Applications.-->
-
+<img src="./image/Main_Part_record.gif">
 
 </br>
 
@@ -184,6 +184,29 @@ docker compose down
 ```
 
 ## The Posts Application was tested by running a Docker container locally
-
+<!--Check on localhost using Docker-->
+<img src="./image/A2-system-localhost.gif">
 
 </br>
+
+# References
+- **GitHub Organization:**
+https://classroom.github.com/assignment-invitations/5ff101accd5e01e6dbff3408ef2ef9d4/status
+
+- **GitHub Actions:**
+https://docs.github.com/en/actions
+
+- **Terraform Documentation:**
+https://developer.hashicorp.com/terraform/docs
+
+- **Ansible Documentation:**
+https://docs.ansible.com
+
+- **AWS Documentation:**
+https://docs.aws.amazon.com
+
+- **Docker Documentation:**
+https://docs.docker.com
+
+- **Docker Hub:**
+https://hub.docker.com/r/rmitdominichynes/sdo-2025/tags
