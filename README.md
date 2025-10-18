@@ -63,6 +63,7 @@ The script asks for the user's AWS credentials, creates an SSH key pair, sets up
 
 </br>
 
+<!--Description of the Shell Script-->
 ## Steps to deploy the Posts Application
 
 1. Clone the repository.
@@ -110,6 +111,21 @@ or
 9. Copy the DNS name of `frontend-alb` and paste it into the address bar of your web browser to access the Posts Application website.
 
 10. **Optional** - To delete the AWS services, just run the "DESTORY.sh" script, and everything will be cleaned up.
+
+<!--Description of the GitHub Actions workflow-->
+## GitHub Actions workflow
+
+1. Go to the GitHub repository's `Settings` tab.
+
+2. From the sidebar, navigate to `Secrets and variables`, then select `Actions`.
+
+3. Click the `New repository secret button`.
+
+4. 
+
+
+
+
 
 
 
