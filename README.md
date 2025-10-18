@@ -65,3 +65,21 @@ The script asks for the user's AWS credentials, creates an SSH key pair, sets up
 
 ## Clarification of the feature branch for Section A-D
 - We are completing the development portion of the respective verification/confirmation items on each `feature/SectionA-D` branch.
+
+# Running The Services Locally (In Docker)
+- Switch to the `feature/Instructor-shared-code` branch and execute the following steps.
+
+1. Start all services with Docker Compose:
+```
+docker compose up -d
+```
+
+2. Access the services:
+   - **Frontend Posts Service**: http://localhost8081
+   - **Backend Posts Service**: http://localhost:8080
+
+3. Stop all services:
+```
+docker compose down
+```
+
