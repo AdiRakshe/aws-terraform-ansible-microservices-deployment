@@ -10,3 +10,13 @@ The purpose of the solution is to deploy the web application called Posts App. T
 The solution is implemented on AWS with the use of Terraform and Ansible, and is launched through a single command in the script (Deploy.sh), which takes care of the deployment automation.
 
 The script asks for the user's AWS credentials, creates an SSH key pair, sets up the infrastructure with Terraform, sets up and configures all infrastructure with Ansible, and configures all infrastructure with Ansible, and deploys the application and data containers.
+
+### Key Features
+- **Infrastructure as Code**: Using Terraform for AWS infrastructure provisioning
+- **Configuration Management**: Using Ansible for Docker installation and container deployment
+- **High Availability**: MUltiple instances with load balancing for frontend and backend services
+- **Remote State Management**: S3 bucket for Terraform state management
+- **CD Integration**: GitHub Actions workflow for automated deployment
+
+</br>
+
