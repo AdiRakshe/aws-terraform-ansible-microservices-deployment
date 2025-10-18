@@ -63,3 +63,5 @@ The script asks for the user's AWS credentials, creates an SSH key pair, sets up
 
 </br>
 
+## Clarification of the feature branch for Section A-D
+- We are completing the development portion of the respective verification/confirmation items on each `feature/SectionA-D` branch.
