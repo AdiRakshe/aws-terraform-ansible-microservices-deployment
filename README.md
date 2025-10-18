@@ -44,4 +44,22 @@ The script asks for the user's AWS credentials, creates an SSH key pair, sets up
         - backend-playbook.yml: Configures backend servers
         - frontend-playbook.yml: Configures frontend servers
     - **Docker Installation**: Automated on all instances
-    - **Container Deployment**: Using ``images
+    - **Container Deployment**: Using `rmitdominichynes/sdo-2025`images
+
+4. **Container Architecture**
+    - **Frontend Containers**
+    (frontend-server-1, frontend-server-2):
+        - Deployed on 2 EC2 instances
+        - Exposed on port 8081
+        - Connected to backend via ALB
+    - **Backend Containers** (backend-server-1, backend-server-2):
+        - Deployed on 2 EC2 instances
+        - Running on port 8080
+        - Connected to database
+    - **Database Container** (db-server):
+        - PostgreSQL on dedicated EC2 instance
+        - Port 5432 with persistent storage
+    - **Environment Variables**: Properly configured for inter-service communication
+
+</br>
+
