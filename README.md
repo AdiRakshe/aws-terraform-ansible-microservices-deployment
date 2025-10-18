@@ -38,3 +38,10 @@ The script asks for the user's AWS credentials, creates an SSH key pair, sets up
     - **Load Balancers**: 2 Application Load Balancers for frontend and backend
     - **S3 Bucket**: Remote state management
 
+3. **Configuration Management (Ansible)**
+    - **Playbooks**:
+        - db-playbook.yml: Configures database server
+        - backend-playbook.yml: Configures backend servers
+        - frontend-playbook.yml: Configures frontend servers
+    - **Docker Installation**: Automated on all instances
+    - **Container Deployment**: Using ``images
