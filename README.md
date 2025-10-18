@@ -79,10 +79,7 @@ https://github.com/rmit-computing-technologies/assignment-2-s3973143_s3492003.gi
 
 2. We are a student suing AWS Learning Academy, In AWS Canvas, start the AWS Learner Lab environment.
 
-3. Click on "AWS Details" in the AWS Lab, then press the "Show button" in AWS CLI. Copy and paste the values of:
-- `aws_access_key_id`
-- `aws_secret_access_key`
-- `aws_session_token`
+3. Click on "AWS Details" in the AWS Lab, then press the "Show button" in AWS CLI. Copy and paste the values of `aws_access_key_id`,`aws_secret_access_key` and `aws_session_token`
 into the "credentials" file inside the ".aws" folder.
 
 4. Run the deployment script.
@@ -121,12 +118,7 @@ or
 
 3. Click the `New repository secret button`.
 
-4. Add the AWS credentials as secrets. We'll need to create secrets for:
-- `AWS_ACCESS_KEY_ID`
-- `AWS_SECRET_ACCESS_KEY`
-- `AWS_SESSION_TOKEN`
-- `POSTS_SSH_PRIVATE_KEY`
-- `POSTS_SSH_PUBLIC_KEY`
+4. Add the AWS credentials as secrets. We'll need to create secrets for `AWS_ACCESS_KEY_ID`,`AWS_SECRET_ACCESS_KEY`, `AWS_SESSION_TOKEN`, `POSTS_SSH_PRIVATE_KEY` and `POSTS_SSH_PUBLIC_KEY`
 
 Note: `POSTS_SSH_PRIVATE_KEY` and `POSTS_SSH_PUBLIC_KEY`,
 copy and set the file contents of **"posts_Assignment2_key"** and **"posts_Assignment2_key.pub"**, which are generated in the `infra folder` when you execute `Deploy.sh`.
