@@ -1,53 +1,10 @@
-# Clarification
-## Section D
-1. **Frontend and Backend service deployment across multiple instances**
-- At least 5 EC2 instances are deployed. 2 run Frontend containers, 2 run Backend containers, and 1 runs the Database container.
-- An Application Load Balancer is deployed that receives and load balances requests across the Frontend containers.
-- A second Application Load Balancer is deployed, which receives and load-balances requests across the Backend containers.
-- Requests to each service only go through their respective load balancer.
-- Security Groups are configured to allow the load balancers to reach their respective services. The Security Groups only request from the public internet to reach the Frontend Service Load Balancer.
-
-2. **S3 bucket remote backend**
-- Use an S3 bucket to store our Terraform state instead of keeping it locally.
-- Make sure the bucket is set up correctly and is easy to identify for this project.
-- Show that our Terraform project is configured to connect to the S3 bucket.
-- Confirm that the state file actually ends up in S3 and not just on our computer.
-- Provide a brief note or comment explaining that S3 is being used as the remote backend.
-
-## Evidence
-Frontend and Backend service are both deployed across multiple instances:
-
-a. Requests to the Frontend Service are load balanced by an Application Load Balancer.
-
-<image src="./image/SectionD-frontend-alb.png">
-
-</br>
-<image src="./image/SectionD-frontend ALB-public.png">
+# COSC2759 Assignment 2
+- Full Name/Names: Sompong Charasai / Addy Rak
+- Student ID/IDs: 3973143 / 3492003
 
 </br>
 
-b. Requests to the Backend Service are load balanced by an Application Load Balancer.
+## Overview
+The purpose of the solution is to deploy the web application called Posts App. The application is made up of multiple Docker containers spanning the frontend, backend, and database, which are distributed across 5 EC2 instances with load balancing. The web interface is the frontend, the backend responds to API requests, and the database is responsible for the application data.
 
-<image src="./image/SectionD-backend-alb.png">
-
-</br>
-
-<image src="./image/SectionD-LB.png">
-
-- S3 bucket remote backend is used for Terraform state.
-
-<image src="./image/SectionD-S3.png">
-
-</br>
-
-<image src="./image/SectionD-S3-state.png">
-
-</br>
-
-<image src="./image/SectionD-S3-state file.png">
-
-</br>
-
-- Check the EC2 instance of SectionD from the AWS console.
-
-<image src="./image/SectionD-instances.png">
+The solution is implemented on AWS with the use of Terraform and Ansible, and is launched through a single command in the script (Deploy.sh), which takes care of the deployment automation.
