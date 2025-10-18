@@ -5,7 +5,7 @@
 </br>
 
 ## Overview
-The purpose of the solution is to deploy the web application called Posts App. The application is made up of multiple Docker containers spanning the frontend, backend, and database, which are distributed across 5 EC2 instances with load balancing. The web interface is the frontend, the backend responds to API requests, and the database is responsible for the application data.
+The purpose of the solution is to deploy the web application called Posts Application. The application is made up of multiple Docker containers spanning the frontend, backend, and database, which are distributed across 5 EC2 instances with load balancing. The web interface is the frontend, the backend responds to API requests, and the database is responsible for the application data.
 
 The solution is implemented on AWS with the use of Terraform and Ansible, and is launched through a single command in the script (Deploy.sh), which takes care of the deployment automation.
 
@@ -147,6 +147,19 @@ copy and set the file contents of **"posts_Assignment2_key"** and **"posts_Assig
 
 4. Click the green `Run workflow` button to start the deployment process.
 
+### Evidence of deploy and destroy with GitHub Actions
+
+</br>
+
+
+</br>
+
+### Confirming the application is working correctly
+<!--Copying and Opening the Frontend-ALB DNS Name to Access Posts Applications.-->
+
+
+</br>
+
 ## Clarification of the feature branch for Section A-D
 - We are completing the development portion of the respective verification/confirmation items on each `feature/SectionA-D` branch.
 
@@ -166,3 +179,8 @@ docker compose up -d
 ```
 docker compose down
 ```
+
+## The Posts Application was tested by running a Docker container locally
+
+
+</br>
