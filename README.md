@@ -127,6 +127,16 @@ copy and set the file contents of **"posts_Assignment2_key"** and **"posts_Assig
 
 6. We can monitor the progress on the `Actions` tab. A green checkmark indicates a successful run.
 
+**Optional** - We may need to destroy the multi-instance, please follow these steps:
+
+1. Go to the "Actions" page and click "Posts Application CLEANUP Pipeline" in the left-hand navigation tab.
+
+2. Click the Run workflow button, which is next to the blue text that reads: "This workflow has a workflow_dispatch event trigger."
+
+3. Select "use workflow from Branch: main"
+
+4. Click the green Run workflow button to start the destroy process.
+
 
 
 ## Clarification of the feature branch for Section A-D
