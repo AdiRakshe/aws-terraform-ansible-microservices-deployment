@@ -14,11 +14,9 @@ The script asks for the user's AWS credentials, creates an SSH key pair, sets up
 ### Key Features
 - **Infrastructure as Code**: Using Terraform for AWS infrastructure provisioning
 - **Configuration Management**: Using Ansible for Docker installation and container deployment
-- **High Availability**: MUltiple instances with load balancing for frontend and backend services
+- **High Availability**: Multiple instances with load balancing for frontend and backend services
 - **Remote State Management**: S3 bucket for Terraform state management
 - **CD Integration**: GitHub Actions workflow for automated deployment
-
-</br>
 
 ### Explanation of the Architecture
 
@@ -77,7 +75,7 @@ or
 https://github.com/rmit-computing-technologies/assignment-2-s3973143_s3492003.git
 ```
 
-2. We are a student suing AWS Learning Academy, In AWS Canvas, start the AWS Learner Lab environment.
+2. We are a student using AWS Learning Academy, In AWS Canvas, start the AWS Learner Lab environment.
 
 3. Click on "AWS Details" in the AWS Lab, then press the "Show button" in AWS CLI. Copy and paste the values of `aws_access_key_id`,`aws_secret_access_key` and `aws_session_token`
 into the "credentials" file inside the ".aws" folder.
@@ -127,7 +125,7 @@ copy and set the file contents of **"posts_Assignment2_key"** and **"posts_Assig
 
 6. We can monitor the progress on the `Actions` tab. A green checkmark indicates a successful run.
 
-**Optional** - We may need to destroy the multi-instance, please follow these steps:
+**Optional** - We may need to destroy the multi-instance service, please follow these steps:
 
 1. Go to the "Actions" page and click "Posts Application CLEANUP Pipeline" in the left-hand navigation tab.
 
