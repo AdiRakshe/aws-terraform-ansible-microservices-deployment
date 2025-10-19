@@ -2,8 +2,6 @@
 - Full Name/Names: Sompong Charasai / Addy Rak
 - Student ID/IDs: 3973143 / 3492003
 
-</br>
-
 ## Overview
 The purpose of the solution is to deploy the web application called Posts Application. The application is made up of multiple Docker containers spanning the frontend, backend, and database, which are distributed across 5 EC2 instances with load balancing. The web interface is the frontend, the backend responds to API requests, and the database is responsible for the application data.
 
