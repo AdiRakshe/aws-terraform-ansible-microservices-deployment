@@ -145,17 +145,17 @@ copy and set the file contents of **"posts_Assignment2_key"** and **"posts_Assig
 
 ### Evidence of deploy and destroy with GitHub Actions
 
-<img src="./image/Main-GitHub Action DEPLOY.jpeg">
+<img src="./misc/Main-GitHub Action DEPLOY.jpeg">
 
 </br>
 
-<img src="./image/Main-GitHub Action destroy.jpeg">
+<img src="./misc/Main-GitHub Action destroy.jpeg">
 
 </br>
 
 ### Confirming the application is working correctly
 <!--Copying and Opening the Frontend-ALB DNS Name to Access Posts Applications.-->
-<img src="./image/Main_Part_record.gif">
+<img src="./misc/Main_Part_record.gif">
 
 </br>
 
@@ -181,7 +181,7 @@ docker compose down
 
 ## The Posts Application was tested by running a Docker container locally
 <!--Check on localhost using Docker-->
-<img src="./image/A2-system-localhost.gif">
+<img src="./misc/A2-system-localhost.gif">
 
 </br>
 
